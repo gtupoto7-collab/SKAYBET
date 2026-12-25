@@ -3,340 +3,301 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SKAYBET CASINO OFFICAL — RED SOFTWARE TEAM LTD</title>
+  <title>SKAYBET CASINO</title>
   <style>
     :root {
-      --bg: #0c0f16;
-      --panel: #151a26;
-      --panel-2: #1c2333;
-      --border: #2a344b;
-      --text: #eef2ff;
-      --muted: #9aa7c2;
-      --accent: #e11d48;
-      --accent-2: #f59e0b;
-      --ok: #10b981;
+      --bg: #07080d;
+      --panel: rgba(17, 20, 31, 0.84);
+      --border: rgba(245, 196, 94, 0.25);
+      --gold: #f5c45e;
+      --gold-2: #ffdf8e;
+      --ruby: #e11d48;
+      --emerald: #10b981;
+      --text: #f4f6fb;
+      --muted: #9aa3b8;
     }
+
     * { box-sizing: border-box; }
-    body {
+
+    html, body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1b2236 0%, var(--bg) 55%);
+      min-height: 100%;
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overflow-x: hidden;
     }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 20px; }
-    header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-      align-items: center; padding: 16px 20px; background: var(--panel);
-      border: 1px solid var(--border); border-radius: 14px; margin-bottom: 18px;
+
+    .fx-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(225, 29, 72, 0.22), transparent 42%),
+        radial-gradient(circle at 82% 18%, rgba(245, 196, 94, 0.20), transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.10), transparent 50%),
+        var(--bg);
     }
-    .brand h1 { margin: 0; font-size: 20px; letter-spacing: 0.5px; }
-    .brand small { color: var(--muted); }
-    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
-    .badge {
-      font-size: 12px; padding: 5px 10px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--panel-2); color: var(--accent-2);
-      font-weight: 600;
+
+    .fx-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 82%);
     }
-    .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-bottom: 18px; }
-    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--ruby), #7f1d1d 55%, var(--gold));
+      box-shadow: 0 0 24px rgba(225, 29, 72, 0.45);
+      font-size: 16px;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(255,255,255,0.03);
+      transition: 0.2s ease;
+    }
+
+    .nav a:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(245, 196, 94, 0.22);
+    }
+
+    .pill-status {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #fde68a;
+      background: rgba(245, 196, 94, 0.12);
+      border: 1px solid rgba(245, 196, 94, 0.4);
+    }
+
+    .hero {
+      margin-top: 28px;
+      padding: 36px 30px;
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(22, 26, 41, 0.92), rgba(10, 12, 20, 0.95));
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 24px;
+      padding: 1px;
+      background: linear-gradient(120deg, transparent, rgba(245,196,94,0.65), rgba(225,29,72,0.55), transparent);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.05;
+      background: linear-gradient(90deg, #ffffff 0%, var(--gold-2) 55%, #fda4af 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      max-width: 700px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.22s ease;
+    }
+
+    .btn-gold {
+      color: #161105;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      box-shadow: 0 10px 28px rgba(245, 196, 94, 0.32);
+    }
+
+    .btn-gold:hover { transform: translateY(-2px); }
+
+    .btn-ghost {
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      background: rgba(245, 196, 94, 0.08);
+    }
+
+    .grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
     .card {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px;
+      padding: 22px;
+      border-radius: 18px;
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      transition: 0.24s ease;
     }
-    .card h2 { margin: 0 0 12px; font-size: 16px; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    input, select, button {
-      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 9px 12px; font-size: 14px;
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 196, 94, 0.55);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(245, 196, 94, 0.12);
     }
-    button { cursor: pointer; font-weight: 600; }
-    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    button.active { border-color: var(--accent-2); color: var(--accent-2); }
-    .balance { font-size: 26px; font-weight: 700; color: var(--ok); }
-    .reels {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-      margin: 14px 0;
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--gold-2);
     }
-    .reel {
-      background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 18px 8px; text-align: center; font-weight: 700; font-size: 18px;
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
     }
-    .proof { font-size: 12px; color: var(--muted); word-break: break-all; margin-top: 8px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
-    th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--muted); font-weight: 600; }
-    .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .games-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px;
+
+    .tag {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
     }
-    .game-tile {
-      background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-    }
-    .game-tile img {
-      width: 100%; height: 118px; object-fit: cover; border-radius: 8px;
-      background: #0d111a; border: 1px solid var(--border);
-    }
-    .meta { font-size: 12px; color: var(--muted); }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%; max-width: 980px; background: var(--panel);
-      border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
-    }
-    .modal-head {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 12px 16px; background: var(--panel-2); border-bottom: 1px solid var(--border);
-    }
-    .modal iframe { width: 100%; height: 70vh; border: 0; background: #090c12; display: block; }
   </style>
 </head>
 <body>
+  <div class="fx-bg"></div>
+  <div class="fx-grid"></div>
+
   <div class="wrap">
-    <header>
+    <header class="topbar">
       <div class="brand">
-        <h1>SKAYBET CASINO OFFICAL</h1>
-        <small>RED SOFTWARE TEAM LTD · Сървърен портфейл, RNG proof и Demoslot каталог</small>
+        <div class="brand-badge">SB</div>
+        <div>SKAYBET CASINO</div>
       </div>
-      <div class="badges">
-        <span class="badge">DEMO_CREDITS_ONLY</span>
-        <span class="badge">NO REAL MONEY</span>
+
+      <nav class="nav">
+        <a href="/demo-games/">Игри</a>
+        <a href="/games/originals/engine/">Оригинали</a>
+        <a href="/api/health">Health</a>
+      </nav>
+
+      <div class="pill-status">SKAYBET CASINO</div>
+    </header>
+
+    <section class="hero">
+      <h1>SKAYBET CASINO</h1>
+      <p class="lead">
+        Тъмен златно-рубинен лоби интерфейс за залите, колекцията с игри и вътрешния двигател.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="/demo-games/">Отвори игрите</a>
+        <a class="btn btn-ghost" href="/games/originals/engine/">Оригинали</a>
       </div>
-    
-  <a class="demo-games-link" href="/demo-games/">REDVAULT DEMO GAMES (/demo-games/)</a>
-</header>
+    </section>
 
-    <div class="grid-2">
-      <section class="card">
-        <h2>RedVault 3x3 Demo (Сървърен спин)</h2>
-        <div class="row">
-          <label>Залог (CRD): <input id="stakeInput" type="number" min="1" step="1" value="10" style="width:110px" /></label>
-          <button id="spinBtn" class="primary">Завърти (Demo Spin)</button>
-          <button id="refreshWalletBtn">Обнови баланс</button>
-        </div>
-        <div class="reels">
-          <div class="reel" id="r0">COIN</div>
-          <div class="reel" id="r1">STAR</div>
-          <div class="reel" id="r2">VAULT</div>
-        </div>
-        <div id="spinStatus" class="meta">Готов за сървърен спин.</div>
-        <div id="spinProof" class="proof"></div>
-      </section>
-
-      <section class="card">
-        <h2>Портфейл &amp; Ledger (<span id="playerLabel">player-demo-1</span>)</h2>
-        <div class="balance" id="balanceDisplay">1000.00 CRD</div>
-        <div class="meta" style="margin-top:4px;">Idempotency защита на всеки рунд</div>
-        <table>
-          <thead>
-            <tr><th>Тип</th><th>Сума</th><th>Баланс след</th><th>Време</th></tr>
-          </thead>
-          <tbody id="ledgerBody"></tbody>
-        </table>
-      </section>
-    </div>
-
-    <section class="card">
-      <h2>Лоби — Доставчици и игри (Demoslot + Вътрешни)</h2>
-      <div class="filters">
-        <input id="searchInput" type="search" placeholder="Търси игра по име..." style="min-width:220px;flex:1" />
-        <select id="providerSelect">
-          <option value="">Всички доставчици</option>
-        </select>
-        <div class="tabs" id="categoryTabs">
-          <button class="active" data-cat="">All</button>
-          <button data-cat="slots">Slots</button>
-          <button data-cat="roulette">Roulette</button>
-          <button data-cat="blackjack">Blackjack</button>
-        </div>
-      </div>
-      <div id="catalogSummary" class="meta" style="margin-bottom:10px;">Зареждане на каталога...</div>
-      <div class="games-grid" id="gamesGrid"></div>
+    <section class="grid">
+      <article class="card">
+        <h3>Зала 1</h3>
+        <p>Бърз достъп до основните заглавия и визуални ефекти.</p>
+        <span class="tag">LIVE UI</span>
+      </article>
+      <article class="card">
+        <h3>Зала 2</h3>
+        <p>Свързан вход към оригиналния двигател и сървърния ledger.</p>
+        <span class="tag">ENGINE</span>
+      </article>
+      <article class="card">
+        <h3>Статус</h3>
+        <p>Готов за довършване след документите и проверките.</p>
+        <span class="tag">READY</span>
+      </article>
     </section>
   </div>
-
-  <div class="modal-backdrop" id="gameModal" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-head">
-        <div>
-          <strong id="modalTitle">Игра</strong>
-          <span id="modalMeta" class="meta" style="margin-left:8px;"></span>
-        </div>
-        <button id="closeModalBtn">Затвори</button>
-      </div>
-      <iframe id="gameIframe" title="Demoslot Game Frame" allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    </div>
-  </div>
-
-  <script>
-    const PLAYER_ID = "player-demo-1";
-    let allGames = [];
-    let selectedCategory = "";
-    let spinNonce = 1;
-
-    function fmtTime(iso) {
-      if (!iso) return "-";
-      const d = new Date(iso);
-      return Number.isNaN(d.getTime()) ? iso : d.toLocaleTimeString("bg-BG");
-    }
-
-    async function loadWallet() {
-      const res = await fetch(`/api/demo/wallet/${encodeURIComponent(PLAYER_ID)}`);
-      if (!res.ok) return;
-      const data = await res.json();
-      const bal = Number(data.account?.balance ?? 0).toFixed(2);
-      document.getElementById("balanceDisplay").textContent = `${bal} CRD`;
-      const tbody = document.getElementById("ledgerBody");
-      const history = Array.isArray(data.history) ? data.history.slice().reverse() : [];
-      tbody.innerHTML = history.slice(0, 8).map((tx) => `
-        <tr>
-          <td>${tx.type}</td>
-          <td>${Number(tx.amount).toFixed(2)} CRD</td>
-          <td>${Number(tx.balanceAfter).toFixed(2)} CRD</td>
-          <td>${fmtTime(tx.timestamp)}</td>
-        </tr>
-      `).join("") || `<tr><td colspan="4" class="meta">Няма транзакции.</td></tr>`;
-    }
-
-    async function doSpin() {
-      const stakeCredits = Number(document.getElementById("stakeInput").value);
-      const idempotencyKey = `ui-${Date.now()}-${crypto.randomUUID()}`;
-      const btn = document.getElementById("spinBtn");
-      btn.disabled = true;
-      try {
-        const res = await fetch("/api/demo/spin", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Idempotency-Key": idempotencyKey
-          },
-          body: JSON.stringify({
-            playerId: PLAYER_ID,
-            stakeCredits,
-            clientSeed: "skaybet-browser-ui",
-            nonce: spinNonce++
-          })
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          document.getElementById("spinStatus").textContent = `Грешка: ${data.error || res.status}`;
-          return;
-        }
-        const reels = data.spin?.reels || ["COIN", "STAR", "VAULT"];
-        document.getElementById("r0").textContent = reels[0] || "-";
-        document.getElementById("r1").textContent = reels[1] || "-";
-        document.getElementById("r2").textContent = reels[2] || "-";
-        document.getElementById("spinStatus").textContent =
-          `Печалба: ${Number(data.spin?.payoutCredits || 0).toFixed(2)} CRD (${data.spin?.winType || "NONE"})`;
-        document.getElementById("spinProof").textContent =
-          `Round: ${data.roundId} | seedHash: ${data.spin?.proof?.seedHash || "-"}`;
-        await loadWallet();
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    function renderGames() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const providerId = document.getElementById("providerSelect").value;
-      const filtered = allGames.filter((g) => {
-        if (g.enabled === false) return false;
-        if (providerId && g.providerId !== providerId) return false;
-        if (selectedCategory && String(g.category || "").toLowerCase() !== selectedCategory) return false;
-        if (q && !String(g.title || "").toLowerCase().includes(q)) return false;
-        return true;
-      });
-
-      document.getElementById("catalogSummary").textContent =
-        `Показани игри: ${filtered.length} от ${allGames.length} (DEMO_CREDITS_ONLY)`;
-
-      const grid = document.getElementById("gamesGrid");
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="meta">Няма съвпадащи игри по зададените филтри.</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map((g, idx) => `
-        <div class="game-tile">
-          <div>
-            ${g.thumbnailUrl ? `<img src="${g.thumbnailUrl}" alt="${g.title}" loading="lazy" />` : ""}
-            <div style="font-weight:700;margin-top:6px;">${g.title}</div>
-            <div class="meta">${g.providerName || g.providerId} · ${g.category || "slots"}</div>
-          </div>
-          <button data-game-idx="${idx}">Отвори демо</button>
-        </div>
-      `).join("");
-
-      grid.querySelectorAll("button[data-game-idx]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const game = filtered[Number(btn.dataset.gameIdx)];
-          openGameModal(game);
-        });
-      });
-    }
-
-    function openGameModal(game) {
-      if (!game.embedUrl) {
-        document.getElementById("stakeInput").scrollIntoView({ behavior: "smooth" });
-        document.getElementById("spinStatus").textContent =
-          `Избрана вътрешна игра: ${game.title} — използвай панела за сървърен спин.`;
-        return;
-      }
-      document.getElementById("modalTitle").textContent = game.title;
-      document.getElementById("modalMeta").textContent = `${game.providerName || game.providerId} · DEMO_CREDITS_ONLY`;
-      document.getElementById("gameIframe").src = game.embedUrl;
-      document.getElementById("gameModal").classList.add("open");
-    }
-
-    function closeGameModal() {
-      document.getElementById("gameModal").classList.remove("open");
-      document.getElementById("gameIframe").src = "about:blank";
-    }
-
-    async function loadCatalog() {
-      const [provRes, gamesRes] = await Promise.all([
-        fetch("/api/catalog/providers"),
-        fetch("/api/catalog/games")
-      ]);
-      if (provRes.ok) {
-        const provData = await provRes.json();
-        const select = document.getElementById("providerSelect");
-        const prev = select.value;
-        select.innerHTML = `<option value="">Всички доставчици</option>` +
-          (provData.providers || []).map((p) => `<option value="${p.id}">${p.name}</option>`).join("");
-        select.value = prev;
-      }
-      if (gamesRes.ok) {
-        const gamesData = await gamesRes.json();
-        allGames = gamesData.games || [];
-      }
-      renderGames();
-    }
-
-    document.getElementById("spinBtn").addEventListener("click", doSpin);
-    document.getElementById("refreshWalletBtn").addEventListener("click", loadWallet);
-    document.getElementById("searchInput").addEventListener("input", renderGames);
-    document.getElementById("providerSelect").addEventListener("change", renderGames);
-    document.getElementById("closeModalBtn").addEventListener("click", closeGameModal);
-    document.getElementById("gameModal").addEventListener("click", (e) => {
-      if (e.target.id === "gameModal") closeGameModal();
-    });
-    document.querySelectorAll("#categoryTabs button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#categoryTabs button").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedCategory = btn.dataset.cat || "";
-        renderGames();
-      });
-    });
-
-    loadWallet();
-    loadCatalog();
-  </script>
 </body>
 </html>
