@@ -1,0 +1,64 @@
+.sk-live-events {
+  margin: 35px 0;
+  padding: 28px;
+  border-radius: 22px;
+  background: linear-gradient(145deg,#170914,#09060c);
+  border: 1px solid #ff174455;
+  box-shadow: 0 15px 50px #0008;
+}
+
+.sk-live-title {
+  color: #fff;
+  text-align: center;
+  font-size: 34px;
+  font-weight: 1000;
+}
+
+.sk-live-subtitle {
+  text-align: center;
+  color: #ff6684;
+  letter-spacing: 3px;
+  font-size: 11px;
+  margin: 8px 0 25px;
+}
+
+.sk-live-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 16px;
+}
+
+.sk-live-card {
+  padding: 20px;
+  border-radius: 16px;
+  background: #ffffff06;
+  border: 1px solid #ffffff12;
+}
+
+.sk-live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #00ff88;
+  box-shadow: 0 0 12px #00ff88;
+}
+
+.sk-live-card h3 {
+  color: #fff;
+  margin: 15px 0 8px;
+}
+
+.sk-live-card p {
+  color: #a996a5;
+  font-size: 13px;
+}
+
+.sk-live-demo {
+  margin-top: 20px;
+  text-align: center;
+  color: #00eaff;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
