@@ -74,6 +74,55 @@ const MIME_TYPES = {
   ".webp": "image/webp"
 };
 
+
+const PUBLIC_ROOT = path.resolve(__dirname, "public");
+const PUBLIC_MIME_TYPES = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".ico": "image/x-icon"
+};
+
+function servePublicStatic(req, res, cleanUrl) {
+  if (req.method !== "GET" && req.method !== "HEAD") return false;
+  if (cleanUrl === "/api" || cleanUrl.startsWith("/api/")) return false;
+  if (cleanUrl === "/games/originals" || cleanUrl.startsWith("/games/originals/")) return false;
+  if (cleanUrl === "/demo-games") cleanUrl = "/demo-games/";
+
+  let relPath = cleanUrl.replace(/^\/+/, "");
+  if (!relPath) relPath = "index.html";
+
+  let filePath = path.resolve(PUBLIC_ROOT, relPath);
+  if (filePath !== PUBLIC_ROOT && !filePath.startsWith(PUBLIC_ROOT + path.sep)) {
+    res.writeHead(403, { "Content-Type": "application/json; charset=utf-8" });
+    res.end(JSON.stringify({ error: "FORBIDDEN_PATH" }));
+    return true;
+  }
+
+  if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+    filePath = path.join(filePath, "index.html");
+  }
+
+  if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+    return false;
+  }
+
+  const ext = path.extname(filePath).toLowerCase();
+  res.writeHead(200, { "Content-Type": PUBLIC_MIME_TYPES[ext] || "application/octet-stream" });
+  if (req.method === "HEAD") {
+    res.end();
+  } else {
+    fs.createReadStream(filePath).pipe(res);
+  }
+  return true;
+}
+
 function serveOriginalsStatic(req, res, cleanUrl) {
   if (req.method !== "GET" && req.method !== "HEAD") return false;
   if (cleanUrl !== "/games/originals" && !cleanUrl.startsWith("/games/originals/")) {
@@ -115,6 +164,7 @@ const server = http.createServer(async (req, res) => {
   const urlObj = new URL(req.url || "/", "http://localhost");
   const cleanUrl = urlObj.pathname;
   if (serveOriginalsStatic(req, res, cleanUrl)) return;
+  if (servePublicStatic(req, res, cleanUrl)) return;
 
   if (cleanUrl.startsWith("/api/admin/")) {
     const handled = await handleAdminRequest(req, res, cleanUrl);
