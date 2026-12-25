@@ -1,0 +1,11 @@
+{
+  "mode": "SIMULATED_DEMO_DATA",
+  "players": [
+    {"name":"NEON_KING","score":950},
+    {"name":"DRAGON_777","score":870},
+    {"name":"RED_DIAMOND","score":760},
+    {"name":"COSMIC_VIP","score":650},
+    {"name":"SKY_MASTER","score":540},
+    {"name":"PINK_PHANTOM","score":420}
+  ]
+}

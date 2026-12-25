@@ -1,0 +1,12 @@
+{
+  "name": "SKAYBET Premium Demo",
+  "short_name": "SKAYBET",
+  "description": "Premium Neon Entertainment Demo",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090513",
+  "theme_color": "#090513",
+  "orientation": "portrait",
+  "categories": ["entertainment"]
+}
