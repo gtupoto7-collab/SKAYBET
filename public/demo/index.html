@@ -2,47 +2,88 @@
 <html lang="bg">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090512">
-<title>SKAYBET — Neon Casino</title>
-<link rel="stylesheet" href="./style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090513">
+<title>SKAYBET — Premium Neon Experience</title>
+<meta name="description" content="SKAYBET Premium Neon Demo Entertainment Experience.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./premium.css">
+<link rel="stylesheet" href="./particles.css">
+<link rel="stylesheet" href="./vip.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="logo">SKAY<span>BET</span></div>
-  <div class="demo-label">DEMO CASINO</div>
-  <div class="balance">
-    DEMO КРЕДИТИ: <strong id="balance">1000</strong>
+<canvas id="particles"></canvas>
+
+<header class="navbar">
+  <a class="brand" href="#">SKAY<span>BET</span><small>PREMIUM</small></a>
+  <nav>
+    <a href="#games">ИГРИ</a>
+    <a href="#vip">VIP</a>
+    <a href="#ranking">КЛАСАЦИЯ</a>
+  </nav>
+  <div class="wallet">
+    DEMO <strong id="balance">1000</strong>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="hero-content">
-      <h1>WELCOME TO <span>SKAYBET</span></h1>
-      <p>ТВОЯТА НЕОНОВА ИГРАЛНА ВСЕЛЕНА</p>
-      <a href="#games" class="play-button">РАЗГЛЕДАЙ ИГРИТЕ</a>
-    </div>
-  </section>
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">✦ THE FUTURE OF ENTERTAINMENT ✦</div>
+    <h1>ENTER THE<br><span>SKAYBET</span><br>UNIVERSE</h1>
+    <p>НЕОНОВА ВСЕЛЕНА. НОВО ИЗМЕРЕНИЕ.</p>
+    <a href="#games" class="main-button">ОТКРИЙ ИГРИТЕ ✦</a>
+  </div>
+  <div class="hero-orb">777</div>
+  <div class="hero-bottom">PREMIUM DIGITAL EXPERIENCE · DEMO ONLY</div>
+</section>
 
-  <section id="games" class="games-section">
-    <h2>🔥 PREMIUM GAMES</h2>
-    <div id="game-list" class="game-grid">
-      Зареждане...
-    </div>
-  </section>
+<section class="stats">
+  <div><strong>12+</strong><span>DEMO ИГРИ</span></div>
+  <div><strong>24/7</strong><span>ДИГИТАЛНА ВСЕЛЕНА</span></div>
+  <div><strong>∞</strong><span>ЗАБАВЛЕНИЕ</span></div>
+</section>
 
-  <section class="notice">
-    DEMO ONLY — виртуални кредити без парична стойност.
-    Няма депозити, тегления или реални залози.
-  </section>
-</main>
+<section id="games" class="section">
+  <div class="section-heading">
+    <div><small>EXPLORE THE UNIVERSE</small><h2>PREMIUM GAMES</h2></div>
+    <span>✦ SKAYBET ORIGINALS</span>
+  </div>
+  <div id="categories" class="categories"></div>
+  <div id="game-list" class="game-grid"></div>
+</section>
+
+<section id="vip" class="vip-section">
+  <div class="vip-card">
+    <div class="vip-crown">♛</div>
+    <small>EXCLUSIVE EXPERIENCE</small>
+    <h2>SKAYBET <span>VIP</span></h2>
+    <p>Специална DEMO зона с премиум визия.</p>
+    <div class="vip-label">VIP DEMO MEMBER</div>
+  </div>
+</section>
+
+<section id="ranking" class="section">
+  <div class="section-heading">
+    <div><small>COMMUNITY</small><h2>DEMO RANKING</h2></div>
+    <span>SIMULATED DATA</span>
+  </div>
+  <div id="leaderboard" class="leaderboard"></div>
+</section>
 
 <footer>
-  SKAYBET © 2026 — DEMO ENTERTAINMENT
+  <div class="brand">SKAY<span>BET</span></div>
+  <p>PREMIUM DIGITAL ENTERTAINMENT</p>
+  <p>Само демонстрационна версия. Кредитите нямат парична стойност.</p>
+  <small>© 2026 SKAYBET</small>
 </footer>
 
-<script src="./app.js"></script>
+<dialog id="gameDialog">
+  <button class="close-dialog" id="closeDialog">✕</button>
+  <div id="modal-content"></div>
+</dialog>
+
+<script src="./app.js" defer></script>
+<script src="./particles.js" defer></script>
 </body>
 </html>
