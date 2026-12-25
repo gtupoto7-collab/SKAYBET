@@ -1,4 +1,4 @@
-const { registerAllPaymentRoutes } = require("./src/payments/registerAll");
+const { registerAllPaymentRoutes, handlePaymentHealth } = require("./src/payments/registerAll");
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
@@ -161,6 +161,11 @@ function serveOriginalsStatic(req, res, cleanUrl) {
 }
 
 const server = http.createServer(async (req, res) => {
+  const __payUrlPath = (req.url || "").split("?")[0];
+  if (req.method === "GET" && __payUrlPath === "/api/payments/health") {
+    return handlePaymentHealth(req, res);
+  }
+
   const method = req.method || "GET";
   const urlObj = new URL(req.url || "/", "http://localhost");
   const cleanUrl = urlObj.pathname;
