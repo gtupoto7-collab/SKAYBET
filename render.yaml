@@ -11,3 +11,5 @@ services:
         value: production
       - key: SKAYBET_ADMIN_TOKEN
         sync: false
+      - key: DEMOSLOT_PARTNER_KEY
+        sync: false
