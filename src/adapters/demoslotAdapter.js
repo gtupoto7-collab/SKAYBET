@@ -76,6 +76,7 @@ class DemoslotAdapter {
           name: g.providerName,
           enabled: true,
           apiUrl: `${this.baseUrl}/api/partner/games`,
+          apiUrl: `${this.baseUrl}/api/partner/games`,
           integrationType: "DEMOSLOT_DEMO_FEED",
           certifiedForRealMoney: false
         });

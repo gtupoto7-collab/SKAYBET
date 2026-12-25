@@ -60,10 +60,61 @@ function readJsonBody(req, maxBytes = 64 * 1024) {
 
 const handleAdminRequest = createAdminHandler(adminService, readJsonBody, sendJson, catalog);
 
+
+const ORIGINALS_ROOT = path.resolve(__dirname, "games", "originals");
+const MIME_TYPES = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp"
+};
+
+function serveOriginalsStatic(req, res, cleanUrl) {
+  if (req.method !== "GET" && req.method !== "HEAD") return false;
+  if (cleanUrl !== "/games/originals" && !cleanUrl.startsWith("/games/originals/")) {
+    return false;
+  }
+
+  let relPath = cleanUrl.slice("/games/originals".length).replace(/^/+/, "");
+  if (!relPath) relPath = "engine/index.html";
+
+  let filePath = path.resolve(ORIGINALS_ROOT, relPath);
+  if (filePath !== ORIGINALS_ROOT && !filePath.startsWith(ORIGINALS_ROOT + path.sep)) {
+    res.writeHead(403, { "Content-Type": "application/json; charset=utf-8" });
+    res.end(JSON.stringify({ error: "FORBIDDEN_PATH" }));
+    return true;
+  }
+
+  if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+    filePath = path.join(filePath, "index.html");
+  }
+
+  if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+    res.writeHead(404, { "Content-Type": "application/json; charset=utf-8" });
+    res.end(JSON.stringify({ error: "ORIGINALS_ASSET_NOT_FOUND" }));
+    return true;
+  }
+
+  const ext = path.extname(filePath).toLowerCase();
+  res.writeHead(200, { "Content-Type": MIME_TYPES[ext] || "application/octet-stream" });
+  if (req.method === "HEAD") {
+    res.end();
+  } else {
+    fs.createReadStream(filePath).pipe(res);
+  }
+  return true;
+}
+
 const server = http.createServer(async (req, res) => {
   const method = req.method || "GET";
   const urlObj = new URL(req.url || "/", "http://localhost");
   const cleanUrl = urlObj.pathname;
+  if (serveOriginalsStatic(req, res, cleanUrl)) return;
 
   if (cleanUrl.startsWith("/api/admin/")) {
     const handled = await handleAdminRequest(req, res, cleanUrl);

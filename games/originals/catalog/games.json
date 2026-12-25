@@ -1,0 +1,38 @@
+{
+  "brand": "SKAYBET ORIGINALS",
+  "mode": "DEMO",
+  "games": [
+    {"id":"ruby-seven","name":"Ruby Seven","theme":"Ruby Casino","symbols":["🍒","🍋","🍇","🔔","💎","7️⃣","⭐"],"accent":"#d71940"},
+    {"id":"golden-fruits","name":"Golden Fruits","theme":"Golden Fruits","symbols":["🍊","🍋","🍉","🍇","🍒","⭐","💎"],"accent":"#e6a817"},
+    {"id":"royal-cherries","name":"Royal Cherries","theme":"Royal Cherry","symbols":["🍒","👑","💎","🔔","🍋","7️⃣","⭐"],"accent":"#c71945"},
+    {"id":"diamond-bells","name":"Diamond Bells","theme":"Diamond Palace","symbols":["💎","🔔","👑","🍒","🍇","7️⃣","⭐"],"accent":"#38bdf8"},
+    {"id":"lucky-lemons","name":"Lucky Lemons","theme":"Lucky Lemon","symbols":["🍋","🍊","🍒","🍇","🔔","⭐","7️⃣"],"accent":"#eab308"},
+    {"id":"red-velvet","name":"Red Velvet 7","theme":"Red Velvet","symbols":["7️⃣","🍒","💎","👑","🔔","🍇","⭐"],"accent":"#be123c"},
+    {"id":"golden-crown","name":"Golden Crown","theme":"Royal Gold","symbols":["👑","💎","🔔","7️⃣","🍒","🍋","⭐"],"accent":"#f59e0b"},
+    {"id":"wild-cherries","name":"Wild Cherries","theme":"Cherry Garden","symbols":["🍒","🍓","🍇","🍉","🍋","⭐","7️⃣"],"accent":"#fb7185"},
+    {"id":"triple-fortune","name":"Triple Fortune","theme":"Fortune","symbols":["🧧","💎","👑","🔔","🍒","7️⃣","⭐"],"accent":"#dc2626"},
+    {"id":"royal-sevens","name":"Royal Sevens","theme":"Royal Seven","symbols":["7️⃣","👑","💎","🔔","🍒","🍇","⭐"],"accent":"#a855f7"},
+
+    {"id":"inferno-bells","name":"Inferno Bells","theme":"Inferno","symbols":["🔔","🔥","💎","7️⃣","🌋","👑","⭐"],"accent":"#ef4444"},
+    {"id":"volcano-gold","name":"Volcano Gold","theme":"Volcano","symbols":["🌋","🪙","🔥","💎","👑","7️⃣","⭐"],"accent":"#f97316"},
+    {"id":"burning-diamonds","name":"Burning Diamonds","theme":"Burning Diamond","symbols":["💎","🔥","🔔","👑","7️⃣","🪙","⭐"],"accent":"#f43f5e"},
+    {"id":"firestorm-seven","name":"Firestorm 7","theme":"Firestorm","symbols":["7️⃣","🔥","🌋","💎","🔔","👑","⭐"],"accent":"#dc2626"},
+    {"id":"dragon-flame","name":"Dragon Flame","theme":"Dragon","symbols":["🐉","🔥","💎","🪙","👑","7️⃣","⭐"],"accent":"#16a34a"},
+    {"id":"phoenix-fortune","name":"Phoenix Fortune","theme":"Phoenix","symbols":["🦅","🔥","💎","👑","🪙","7️⃣","⭐"],"accent":"#ea580c"},
+    {"id":"lava-fruits","name":"Lava Fruits","theme":"Lava","symbols":["🍒","🍋","🌋","🔥","🍇","7️⃣","⭐"],"accent":"#f97316"},
+    {"id":"red-inferno","name":"Red Inferno","theme":"Red Inferno","symbols":["🔥","💎","7️⃣","🍒","🔔","👑","⭐"],"accent":"#b91c1c"},
+    {"id":"golden-fire","name":"Golden Fire","theme":"Golden Fire","symbols":["🪙","🔥","👑","💎","🔔","7️⃣","⭐"],"accent":"#eab308"},
+    {"id":"blazing-jackpot","name":"Blazing Jackpot","theme":"Blazing Jackpot","symbols":["🔥","💰","💎","7️⃣","👑","🔔","⭐"],"accent":"#f59e0b"},
+
+    {"id":"crystal-royal","name":"Crystal Royal","theme":"Crystal","symbols":["💎","🔮","👑","⭐","7️⃣","🔔","🪙"],"accent":"#06b6d4"},
+    {"id":"midnight-gold","name":"Midnight Gold","theme":"Midnight","symbols":["🌙","🪙","👑","💎","7️⃣","🔔","⭐"],"accent":"#6366f1"},
+    {"id":"diamond-storm","name":"Diamond Storm","theme":"Diamond Storm","symbols":["💎","⚡","🌩️","👑","7️⃣","🔔","⭐"],"accent":"#0ea5e9"},
+    {"id":"lucky-lion","name":"Lucky Lion","theme":"Lucky Lion","symbols":["🦁","👑","💎","🪙","🔥","7️⃣","⭐"],"accent":"#ca8a04"},
+    {"id":"emerald-king","name":"Emerald King","theme":"Emerald","symbols":["💚","👑","💎","🍀","🪙","7️⃣","⭐"],"accent":"#16a34a"},
+    {"id":"cosmic-seven","name":"Cosmic Seven","theme":"Cosmic","symbols":["🌌","🌟","🪐","💎","7️⃣","👑","⭐"],"accent":"#7c3aed"},
+    {"id":"pirate-treasure","name":"Pirate Treasure","theme":"Pirate","symbols":["🏴‍☠️","💰","⚓","💎","🪙","7️⃣","⭐"],"accent":"#d97706"},
+    {"id":"ice-diamonds","name":"Ice Diamonds","theme":"Ice","symbols":["❄️","💎","🧊","👑","🔔","7️⃣","⭐"],"accent":"#38bdf8"},
+    {"id":"royal-pharaoh","name":"Royal Pharaoh","theme":"Pharaoh","symbols":["𓀀","🏺","👑","💎","🪙","7️⃣","⭐"],"accent":"#d4a017"},
+    {"id":"mega-fortune","name":"Mega Fortune","theme":"Mega Fortune","symbols":["💰","💎","👑","🍀","7️⃣","🔔","⭐"],"accent":"#22c55e"}
+  ]
+}
