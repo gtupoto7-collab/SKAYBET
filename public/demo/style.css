@@ -1,0 +1,143 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #090512;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 6%;
+  background: #130b22;
+  border-bottom: 1px solid #a000ff;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 0 15px #b000ff;
+}
+
+.logo span {
+  color: #ff00bd;
+}
+
+.demo-label {
+  color: #00ffd5;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.balance {
+  background: #251039;
+  padding: 12px 20px;
+  border-radius: 12px;
+}
+
+.balance strong {
+  color: #00ffd5;
+}
+
+.hero {
+  min-height: 390px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(circle at center, #58118d 0%, #180c29 45%, #090512 100%);
+}
+
+.hero h1 {
+  font-size: clamp(35px, 7vw, 75px);
+  text-shadow: 0 0 25px #c000ff;
+}
+
+.hero h1 span {
+  color: #ff00bd;
+}
+
+.hero p {
+  color: #00ffd5;
+  letter-spacing: 4px;
+}
+
+.play-button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 16px 35px;
+  background: linear-gradient(90deg, #a000ff, #ff008c);
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 30px;
+  box-shadow: 0 0 25px #a000ff;
+}
+
+.games-section {
+  padding: 45px 6%;
+}
+
+.games-section h2 {
+  color: #ff00bd;
+  font-size: 28px;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.game-card {
+  background: linear-gradient(145deg, #251039, #10091c);
+  border: 1px solid #7d20bd;
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+  transition: .2s;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px #a000ff;
+}
+
+.game-icon {
+  font-size: 55px;
+}
+
+.game-card button {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 9px;
+  background: #b000ff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.notice {
+  margin: 30px 6%;
+  padding: 20px;
+  text-align: center;
+  color: #00ffd5;
+  border: 1px solid #00ffd5;
+  border-radius: 12px;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  color: #888;
+}

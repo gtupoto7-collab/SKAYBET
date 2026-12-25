@@ -79,7 +79,7 @@ class ProvidersCatalog {
       throw new Error("PROVIDER_API_URL_REQUIRED");
     }
 
-    const apiUrl = new URL(provider.apiBaseUrl);
+    const apiUrl = String(input.apiUrl || input.api_url || input.endpoint || input.url || input.baseUrl || "").trim();
 
     if (apiUrl.protocol !== "https:") {
       throw new Error("PROVIDER_REQUIRES_HTTPS");

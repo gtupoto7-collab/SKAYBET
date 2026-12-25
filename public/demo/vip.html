@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKAYBET — VIP Lounge</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./vip.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">SKAY<span>BET</span></div>
+  <div class="demo-label">VIP DEMO LOUNGE</div>
+  <div class="balance">
+    DEMO КРЕДИТИ: <strong id="vip-balance">1000</strong>
+  </div>
+</header>
+
+<main class="vip-wrap">
+  <section class="vip-panel">
+    <h1>VIP ПРОФИЛ</h1>
+    <p id="vip-tier">Ниво: Bronze Demo</p>
+    <div class="vip-meter"><span id="vip-progress"></span></div>
+    <div class="vip-actions">
+      <button id="vip-claim" type="button">Вземи дневен DEMO бонус (+250)</button>
+      <a class="play-button" href="./index.html">Към игрите</a>
+    </div>
+  </section>
+
+  <section class="vip-panel">
+    <h2>КЛАСАЦИЯ (DEMO)</h2>
+    <ul id="leaderboard" class="lb-list"></ul>
+  </section>
+
+  <section class="vip-panel">
+    <h2>АДМИН ПАНЕЛ (DEMO)</h2>
+    <div class="admin-controls">
+      <button id="reset-demo" type="button">Нулирай DEMO баланс (1000)</button>
+      <button id="export-log" type="button">Експорт на логове</button>
+    </div>
+    <pre id="audit-log" class="audit-box">[]</pre>
+  </section>
+</main>
+
+<script src="./vip.js"></script>
+</body>
+</html>

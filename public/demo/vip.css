@@ -1,0 +1,81 @@
+.vip-wrap {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px 60px;
+  display: grid;
+  gap: 20px;
+}
+
+.vip-panel {
+  background: linear-gradient(145deg, #251039, #10091c);
+  border: 1px solid #a000ff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 0 24px rgba(176, 0, 255, 0.18);
+}
+
+.vip-meter {
+  height: 12px;
+  background: #140924;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 14px 0 18px;
+  border: 1px solid rgba(0, 255, 213, 0.35);
+}
+
+.vip-meter span {
+  display: block;
+  height: 100%;
+  width: 25%;
+  background: linear-gradient(90deg, #a000ff, #00ffd5);
+  transition: width 0.3s ease;
+}
+
+.vip-actions,
+.admin-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.vip-panel button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #b000ff;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.vip-panel button:hover {
+  box-shadow: 0 0 16px #ff00bd;
+}
+
+.lb-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.lb-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.audit-box {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #07030f;
+  color: #00ffd5;
+  max-height: 240px;
+  overflow: auto;
+  font-size: 12px;
+}

@@ -7,3 +7,19 @@ src/database/demo-ledger.json
 src/database/admin-audit.json
 src/database/games-config.json
 src/database/catalog.json
+
+# SKAYBET SECURITY
+.env
+.env.*
+!.env.example
+node_modules/
+backups/
+reports/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+secrets/
+private/

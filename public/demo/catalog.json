@@ -1,0 +1,55 @@
+{
+  "project": "SKAYBET",
+  "mode": "DEMO_ONLY",
+  "realMoneyEnabled": false,
+  "games": [
+    {
+      "id": "SKY-001",
+      "title": "NEON ROYALE",
+      "icon": "👑",
+      "description": "Неонова кралска тема.",
+      "enabled": true,
+      "demoOnly": true
+    },
+    {
+      "id": "SKY-002",
+      "title": "DRAGON FURY",
+      "icon": "🐉",
+      "description": "Драконова фантастична вселена.",
+      "enabled": true,
+      "demoOnly": true
+    },
+    {
+      "id": "SKY-003",
+      "title": "RED DIAMOND",
+      "icon": "💎",
+      "description": "Диамантено приключение.",
+      "enabled": true,
+      "demoOnly": true
+    },
+    {
+      "id": "SKY-004",
+      "title": "COSMIC 777",
+      "icon": "🌌",
+      "description": "Космическа слот симулация.",
+      "enabled": true,
+      "demoOnly": true
+    },
+    {
+      "id": "SKY-005",
+      "title": "GOLDEN PHOENIX",
+      "icon": "🔥",
+      "description": "Златна фантастична тема.",
+      "enabled": true,
+      "demoOnly": true
+    },
+    {
+      "id": "SKY-006",
+      "title": "MIDNIGHT VIP",
+      "icon": "🌙",
+      "description": "Нощна VIP атмосфера.",
+      "enabled": true,
+      "demoOnly": true
+    }
+  ]
+}
