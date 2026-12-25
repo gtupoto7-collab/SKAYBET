@@ -4,7 +4,6 @@ const crypto = require("crypto");
 
 const DEFAULT_GAMES_PATH = path.join(__dirname, "..", "database", "games-config.json");
 const DEFAULT_AUDIT_PATH = path.join(__dirname, "..", "database", "admin-audit.json");
-const DEFAULT_ADMIN_TOKEN = process.env.SKAYBET_ADMIN_TOKEN || "dev-admin-token-change-me";
 
 function writeJsonAtomic(filePath, data) {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
@@ -24,11 +23,33 @@ function readJsonSafe(filePath, fallback) {
   return fallback;
 }
 
+function sha256Digest(value) {
+  return crypto.createHash("sha256").update(String(value), "utf8").digest();
+}
+
+function tokensEqualTimingSafe(providedToken, expectedToken) {
+  if (!providedToken || !expectedToken) return false;
+  const providedDigest = sha256Digest(providedToken);
+  const expectedDigest = sha256Digest(expectedToken);
+  return crypto.timingSafeEqual(providedDigest, expectedDigest);
+}
+
 class AdminService {
   constructor(options = {}) {
+    const resolvedToken =
+      typeof options.adminToken === "string" && options.adminToken.trim()
+        ? options.adminToken.trim()
+        : (process.env.SKAYBET_ADMIN_TOKEN || "").trim();
+
+    if (!resolvedToken) {
+      const err = new Error("ADMIN_TOKEN_REQUIRED: Set SKAYBET_ADMIN_TOKEN in environment");
+      err.code = "ADMIN_TOKEN_REQUIRED";
+      throw err;
+    }
+
     this.gamesPath = options.gamesPath || DEFAULT_GAMES_PATH;
     this.auditPath = options.auditPath || DEFAULT_AUDIT_PATH;
-    this.adminToken = options.adminToken || DEFAULT_ADMIN_TOKEN;
+    this.adminToken = resolvedToken;
 
     this.games = readJsonSafe(this.gamesPath, {
       REDVAULT_DEMO: {
@@ -45,6 +66,10 @@ class AdminService {
 
     this.auditLog = readJsonSafe(this.auditPath, []);
     if (!Array.isArray(this.auditLog)) this.auditLog = [];
+  }
+
+  verifyToken(providedToken) {
+    return tokensEqualTimingSafe(providedToken, this.adminToken);
   }
 
   recordAudit({ actor, action, target = null, details = {}, outcome = "ALLOWED" }) {
@@ -110,12 +135,12 @@ function extractBearerToken(req) {
   return typeof headerToken === "string" ? headerToken.trim() : "";
 }
 
-function createAdminHandler(adminService, readJsonBody, sendJson) {
+function createAdminHandler(adminService, readJsonBody, sendJson, catalog = null) {
   return async function handleAdminRequest(req, res, cleanUrl) {
     const method = req.method || "GET";
     const token = extractBearerToken(req);
 
-    if (!token || token !== adminService.adminToken) {
+    if (!adminService.verifyToken(token)) {
       adminService.recordAudit({
         actor: req.socket?.remoteAddress || "unknown",
         action: "ADMIN_AUTH_CHECK",
@@ -136,6 +161,64 @@ function createAdminHandler(adminService, readJsonBody, sendJson) {
         realMoneyEnabled: false,
         games: adminService.listGames()
       });
+    }
+
+    if (method === "POST" && cleanUrl === "/api/admin/providers") {
+      if (!catalog) {
+        return sendJson(res, 503, { error: "CATALOG_NOT_CONFIGURED" });
+      }
+      try {
+        const body = await readJsonBody(req);
+        const provider = catalog.upsertProvider(body);
+        const audit = adminService.recordAudit({
+          actor,
+          action: "CATALOG_PROVIDER_UPSERT",
+          target: provider.id,
+          outcome: "ALLOWED",
+          details: { name: provider.name, enabled: provider.enabled }
+        });
+        return sendJson(res, 200, {
+          mode: "DEMO_CREDITS_ONLY",
+          realMoneyEnabled: false,
+          provider,
+          audit
+        });
+      } catch (err) {
+        const code = err.code || err.message || "ADMIN_PROVIDER_ERROR";
+        const status = ["INVALID_JSON", "PROVIDER_ID_AND_NAME_REQUIRED"].includes(code) ? 400 : 500;
+        return sendJson(res, status, { error: code });
+      }
+    }
+
+    if (method === "POST" && cleanUrl === "/api/admin/games") {
+      if (!catalog) {
+        return sendJson(res, 503, { error: "CATALOG_NOT_CONFIGURED" });
+      }
+      try {
+        const body = await readJsonBody(req);
+        const game = catalog.upsertGame(body);
+        const audit = adminService.recordAudit({
+          actor,
+          action: "CATALOG_GAME_UPSERT",
+          target: game.id,
+          outcome: "ALLOWED",
+          details: { providerId: game.providerId, title: game.title, enabled: game.enabled }
+        });
+        return sendJson(res, 200, {
+          mode: "DEMO_CREDITS_ONLY",
+          realMoneyEnabled: false,
+          game,
+          audit
+        });
+      } catch (err) {
+        const code = err.code || err.message || "ADMIN_GAME_UPSERT_ERROR";
+        const statusMap = {
+          INVALID_JSON: 400,
+          GAME_FIELDS_REQUIRED: 400,
+          PROVIDER_NOT_FOUND: 404
+        };
+        return sendJson(res, statusMap[code] || 500, { error: code });
+      }
     }
 
     const gameStatusMatch = cleanUrl.match(/^\/api\/admin\/games\/([^/]+)\/status$/);
@@ -175,5 +258,6 @@ function createAdminHandler(adminService, readJsonBody, sendJson) {
 
 module.exports = {
   AdminService,
-  createAdminHandler
+  createAdminHandler,
+  tokensEqualTimingSafe
 };

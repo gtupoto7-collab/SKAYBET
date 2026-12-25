@@ -6,12 +6,14 @@ const crypto = require("crypto");
 const { DemoWalletLedger } = require("./src/wallet/ledger");
 const { playRedVaultDemo } = require("./src/games/redVaultGame");
 const { AdminService, createAdminHandler } = require("./src/admin/routes");
+const { ProvidersCatalog } = require("./src/catalog/providersStore");
 
 const PORT = process.env.PORT || 8080;
 const PUBLIC_DIR = path.join(__dirname, "public");
 
 const ledger = new DemoWalletLedger();
 const adminService = new AdminService();
+const catalog = new ProvidersCatalog();
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -56,11 +58,12 @@ function readJsonBody(req, maxBytes = 64 * 1024) {
   });
 }
 
-const handleAdminRequest = createAdminHandler(adminService, readJsonBody, sendJson);
+const handleAdminRequest = createAdminHandler(adminService, readJsonBody, sendJson, catalog);
 
 const server = http.createServer(async (req, res) => {
   const method = req.method || "GET";
-  const cleanUrl = (req.url || "/").split("?")[0];
+  const urlObj = new URL(req.url || "/", "http://localhost");
+  const cleanUrl = urlObj.pathname;
 
   if (cleanUrl.startsWith("/api/admin/")) {
     const handled = await handleAdminRequest(req, res, cleanUrl);
@@ -69,10 +72,33 @@ const server = http.createServer(async (req, res) => {
 
   if (method === "GET" && cleanUrl === "/api/health") {
     return sendJson(res, 200, {
-      project: "SKAYBET CASINO PRO V1",
+      project: "SKAYBET CASINO OFFICAL",
       mode: "DEMO_CREDITS_ONLY",
       realMoneyEnabled: false,
       timestamp: new Date().toISOString()
+    });
+  }
+
+  if (method === "GET" && cleanUrl === "/api/catalog/providers") {
+    return sendJson(res, 200, {
+      mode: "DEMO_CREDITS_ONLY",
+      realMoneyEnabled: false,
+      providers: catalog.listProviders()
+    });
+  }
+
+  if (method === "GET" && cleanUrl === "/api/catalog/games") {
+    const providerId = urlObj.searchParams.get("providerId") || undefined;
+    const enabledParam = urlObj.searchParams.get("enabled");
+    const filters = {};
+    if (providerId) filters.providerId = providerId;
+    if (enabledParam === "true") filters.enabled = true;
+    if (enabledParam === "false") filters.enabled = false;
+
+    return sendJson(res, 200, {
+      mode: "DEMO_CREDITS_ONLY",
+      realMoneyEnabled: false,
+      games: catalog.listGames(filters)
     });
   }
 
@@ -205,5 +231,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, "0.0.0.0", () => {
-  console.log(`SKAYBET PRO V1 running at http://localhost:${PORT}`);
+  console.log(`SKAYBET CASINO OFFICAL running at http://localhost:${PORT}`);
 });

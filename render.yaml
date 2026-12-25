@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: SKAYBET-CASINO-OFFICIAL
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SKAYBET_ADMIN_TOKEN
+        sync: false
