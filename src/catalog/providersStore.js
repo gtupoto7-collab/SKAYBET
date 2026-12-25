@@ -1,53 +1,64 @@
+"use strict";
+
 const fs = require("fs");
 const path = require("path");
 
-const DEFAULT_CATALOG_PATH = path.join(__dirname, "..", "database", "catalog.json");
+const DEFAULT_CATALOG_PATH = path.join(
+  __dirname,
+  "..",
+  "database",
+  "catalog.json"
+);
 
 function writeJsonAtomic(filePath, data) {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
-  const tmpPath = `${filePath}.${process.pid}.tmp`;
-  fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), "utf8");
-  fs.renameSync(tmpPath, filePath);
+
+  const tmp = `${filePath}.${process.pid}.tmp`;
+
+  fs.writeFileSync(
+    tmp,
+    JSON.stringify(data, null, 2),
+    "utf8"
+  );
+
+  fs.renameSync(tmp, filePath);
 }
 
-function readJsonSafe(filePath, fallback) {
-  try {
-    if (fs.existsSync(filePath)) {
-      return JSON.parse(fs.readFileSync(filePath, "utf8"));
-    }
-  } catch (_) {
-    // Fallback при липсващ файл
+function readCatalog(filePath) {
+  if (!fs.existsSync(filePath)) {
+    const initial = {
+      schemaVersion: 1,
+      currency: "EUR",
+      providers: {},
+      games: {}
+    };
+
+    writeJsonAtomic(filePath, initial);
+    return initial;
   }
-  return fallback;
+
+  const data = JSON.parse(
+    fs.readFileSync(filePath, "utf8")
+  );
+
+  if (
+    !data ||
+    typeof data.providers !== "object" ||
+    typeof data.games !== "object"
+  ) {
+    throw new Error("INVALID_CATALOG_STRUCTURE");
+  }
+
+  return data;
 }
 
 class ProvidersCatalog {
   constructor(catalogPath = DEFAULT_CATALOG_PATH) {
     this.catalogPath = catalogPath;
-    this.data = readJsonSafe(this.catalogPath, {
-      mode: "DEMO_CREDITS_ONLY",
-      realMoneyEnabled: false,
-      providers: {
-        RED_VAULT_STUDIO: {
-          id: "RED_VAULT_STUDIO",
-          name: "RedVault Studio (Internal Demo)",
-          enabled: true,
-          integrationType: "INTERNAL_RNG_DEMO",
-          certifiedForRealMoney: false
-        }
-      },
-      games: {
-        REDVAULT_DEMO: {
-          id: "REDVAULT_DEMO",
-          providerId: "RED_VAULT_STUDIO",
-          title: "RedVault 3x3 Demo",
-          category: "slots",
-          enabled: true,
-          demoOnly: true,
-          rtpTheoreticalNote: "DEMO_SIMULATION_ONLY"
-        }
-      }
-    });
+    this.data = readCatalog(catalogPath);
+  }
+
+  save() {
     writeJsonAtomic(this.catalogPath, this.data);
   }
 
@@ -55,63 +66,183 @@ class ProvidersCatalog {
     return Object.values(this.data.providers);
   }
 
+  getProvider(id) {
+    return this.data.providers[id] || null;
+  }
+
   upsertProvider(provider) {
-    if (!provider || !provider.id || !provider.name) {
-      const err = new Error("PROVIDER_ID_AND_NAME_REQUIRED");
-      err.code = "PROVIDER_ID_AND_NAME_REQUIRED";
-      throw err;
+    if (!provider?.id || !provider?.name) {
+      throw new Error("PROVIDER_ID_AND_NAME_REQUIRED");
     }
-    this.data.providers[provider.id] = {
-      id: String(provider.id).trim(),
+
+    if (!provider.apiBaseUrl) {
+      throw new Error("PROVIDER_API_URL_REQUIRED");
+    }
+
+    const apiUrl = new URL(provider.apiBaseUrl);
+
+    if (apiUrl.protocol !== "https:") {
+      throw new Error("PROVIDER_REQUIRES_HTTPS");
+    }
+
+    const id = String(provider.id).trim();
+
+    const record = {
+      id,
       name: String(provider.name).trim(),
-      enabled: provider.enabled !== false,
-      integrationType: provider.integrationType || "DEMO_CATALOG",
-      certifiedForRealMoney: false,
+      apiBaseUrl: apiUrl.origin,
+      enabled: provider.enabled === true,
+      integrationType: "EXTERNAL_PROVIDER_API",
+      jurisdictions: Array.isArray(provider.jurisdictions)
+        ? provider.jurisdictions
+        : [],
+      licenseReference: provider.licenseReference || null,
+      certificationReference:
+        provider.certificationReference || null,
+      bimRegistrationReference:
+        provider.bimRegistrationReference || null,
+      approvalStatus: "PENDING",
       updatedAt: new Date().toISOString()
     };
-    writeJsonAtomic(this.catalogPath, this.data);
-    return this.data.providers[provider.id];
+
+    this.data.providers[id] = record;
+    this.save();
+
+    return record;
   }
 
   listGames(filters = {}) {
-    let list = Object.values(this.data.games);
+    let games = Object.values(this.data.games);
+
     if (filters.providerId) {
-      list = list.filter((g) => g.providerId === filters.providerId);
+      games = games.filter(
+        game => game.providerId === filters.providerId
+      );
     }
+
     if (typeof filters.enabled === "boolean") {
-      list = list.filter((g) => g.enabled === filters.enabled);
+      games = games.filter(
+        game => game.enabled === filters.enabled
+      );
     }
-    return list;
+
+    return games;
   }
 
   upsertGame(game) {
-    if (!game || !game.id || !game.providerId || !game.title) {
-      const err = new Error("GAME_FIELDS_REQUIRED");
-      err.code = "GAME_FIELDS_REQUIRED";
-      throw err;
+    if (!game?.id || !game?.title || !game?.providerId) {
+      throw new Error("GAME_FIELDS_REQUIRED");
     }
+
     if (!this.data.providers[game.providerId]) {
-      const err = new Error("PROVIDER_NOT_FOUND");
-      err.code = "PROVIDER_NOT_FOUND";
-      throw err;
+      throw new Error("PROVIDER_NOT_FOUND");
     }
-    this.data.games[game.id] = {
-      id: String(game.id).trim(),
+
+    const id = String(game.id).trim();
+
+    const record = {
+      id,
       providerId: String(game.providerId).trim(),
       title: String(game.title).trim(),
-      category: game.category || "slots",
-      enabled: game.enabled !== false,
-      demoOnly: true,
-      rtpTheoreticalNote: game.rtpTheoreticalNote || "DEMO_SIMULATION_ONLY",
+      gameType: game.gameType || "slots",
+      enabled: game.enabled === true,
+      approvalStatus: "PENDING",
+      bimRegistrationReference:
+        game.bimRegistrationReference || null,
       updatedAt: new Date().toISOString()
     };
-    writeJsonAtomic(this.catalogPath, this.data);
-    return this.data.games[game.id];
+
+    this.data.games[id] = record;
+    this.save();
+
+    return record;
   }
 
-  getGame(gameId) {
-    return this.data.games[gameId] || null;
+  getGame(id) {
+    return this.data.games[id] || null;
+  }
+
+  checkRealMoneyReadiness(gameId) {
+    const game = this.getGame(gameId);
+
+    if (!game) {
+      return {
+        allowed: false,
+        reason: "GAME_NOT_FOUND"
+      };
+    }
+
+    const provider = this.getProvider(game.providerId);
+
+    if (!provider) {
+      return {
+        allowed: false,
+        reason: "PROVIDER_NOT_FOUND"
+      };
+    }
+
+    const requirements = {
+      realMoneyEnabled:
+        process.env.REAL_MONEY_ENABLED === "true",
+
+      operatorLicense:
+        Boolean(process.env.BG_OPERATOR_LICENSE_ID),
+
+      operatorId:
+        Boolean(process.env.BG_OPERATOR_ID),
+
+      systemRegistered:
+        process.env.BG_SYSTEM_REGISTERED === "true",
+
+      kycEnabled:
+        process.env.KYC_ENABLED === "true",
+
+      amlEnabled:
+        process.env.AML_ENABLED === "true",
+
+      responsibleGaming:
+        process.env.RESPONSIBLE_GAMING_ENABLED === "true",
+
+      providerApproved:
+        provider.approvalStatus === "APPROVED",
+
+      providerEnabled:
+        provider.enabled === true,
+
+      gameApproved:
+        game.approvalStatus === "APPROVED",
+
+      gameEnabled:
+        game.enabled === true,
+
+      bulgarianJurisdiction:
+        provider.jurisdictions.includes("BG"),
+
+      providerCertification:
+        Boolean(provider.certificationReference),
+
+      providerLicense:
+        Boolean(provider.licenseReference),
+
+      gameRegistration:
+        Boolean(game.bimRegistrationReference)
+    };
+
+    const missing = Object.entries(requirements)
+      .filter(([, value]) => !value)
+      .map(([key]) => key);
+
+    return {
+      allowed: missing.length === 0,
+      gameId,
+      providerId: provider.id,
+      currency: "EUR",
+      requirements,
+      missing
+    };
   }
 }
 
-module.exports = { ProvidersCatalog };
+module.exports = {
+  ProvidersCatalog
+};

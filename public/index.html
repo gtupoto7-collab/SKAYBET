@@ -3,191 +3,209 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SKAYBET CASINO OFFICAL — RED SOFTWARE TEAM</title>
+  <title>SKAYBET CASINO OFFICAL — RED SOFTWARE TEAM LTD</title>
   <style>
     :root {
-      --bg:#0b0f17;
-      --card:#131a26;
-      --text:#eef2f7;
-      --muted:#9aa7bd;
-      --accent:#e5a93c;
-      --ok:#36c68a;
-      --warn:#f0b44b;
-      --err:#ef5b5b;
-      --line:#222c3d;
+      --bg: #0c0f16;
+      --panel: #151a26;
+      --panel-2: #1c2333;
+      --border: #2a344b;
+      --text: #eef2ff;
+      --muted: #9aa7c2;
+      --accent: #e11d48;
+      --accent-2: #f59e0b;
+      --ok: #10b981;
     }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,Segoe UI,sans-serif; background:var(--bg); color:var(--text); }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1b2236 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 20px; }
     header {
-      display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
-      padding:18px 28px; border-bottom:1px solid var(--line);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      align-items: center; padding: 16px 20px; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 14px; margin-bottom: 18px;
     }
+    .brand h1 { margin: 0; font-size: 20px; letter-spacing: 0.5px; }
+    .brand small { color: var(--muted); }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
     .badge {
-      font-size:12px; padding:4px 10px; border-radius:999px;
-      background:#261f12; color:var(--accent); border:1px solid #5c4518;
+      font-size: 12px; padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--accent-2);
+      font-weight: 600;
     }
-    main { max-width:980px; margin:32px auto; padding:0 20px; }
-    .wallet {
-      margin-top:16px; padding:16px 20px; border-radius:12px;
-      background:#101722; border:1px solid #28354a;
-      display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-bottom: 18px; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
     .card {
-      margin-top:20px; background:var(--card); border:1px solid var(--line);
-      border-radius:12px; padding:20px;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px;
     }
-    .controls { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:14px; }
-    input, button {
-      font:inherit; border-radius:10px; padding:10px 14px; border:1px solid #33425c;
+    .card h2 { margin: 0 0 12px; font-size: 16px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    input, select, button {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 12px; font-size: 14px;
     }
-    input { background:#0d131d; color:var(--text); width:140px; }
-    button {
-      background:var(--accent); color:#141008; font-weight:700; border:none; cursor:pointer;
-    }
-    button:disabled { opacity:0.55; cursor:not-allowed; }
-    button.secondary { background:#1c2638; color:var(--text); border:1px solid #33425c; font-weight:600; }
+    button { cursor: pointer; font-weight: 600; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.active { border-color: var(--accent-2); color: var(--accent-2); }
+    .balance { font-size: 26px; font-weight: 700; color: var(--ok); }
     .reels {
-      display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-top:18px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      margin: 14px 0;
     }
     .reel {
-      background:#0b1019; border:1px solid #2b3a52; border-radius:12px;
-      padding:24px 12px; text-align:center; font-size:22px; font-weight:800; letter-spacing:0.06em;
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px 8px; text-align: center; font-weight: 700; font-size: 18px;
     }
-    .status { margin-top:12px; font-size:14px; color:var(--muted); min-height:20px; }
-    .status.ok { color:var(--ok); }
-    .status.err { color:var(--err); }
-    .status.warn { color:var(--warn); }
-    .proof {
-      margin-top:12px; font-family:ui-monospace,Consolas,monospace; font-size:12px;
-      color:var(--muted); word-break:break-all;
+    .proof { font-size: 12px; color: var(--muted); word-break: break-all; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .games-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px;
     }
-    table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
-    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
-    th { color:var(--muted); font-weight:600; }
+    .game-tile {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .game-tile img {
+      width: 100%; height: 118px; object-fit: cover; border-radius: 8px;
+      background: #0d111a; border: 1px solid var(--border);
+    }
+    .meta { font-size: 12px; color: var(--muted); }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 980px; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 16px; background: var(--panel-2); border-bottom: 1px solid var(--border);
+    }
+    .modal iframe { width: 100%; height: 70vh; border: 0; background: #090c12; display: block; }
   </style>
 </head>
 <body>
-  <header>
-    <strong>SKAYBET CASINO OFFICAL</strong>
-    <span class="badge">DEMO КРЕДИТИ · БЕЗ РЕАЛНИ ПАРИ</span>
-  </header>
-  <main>
-    <h1>Лоби и демо спин — REDVAULT</h1>
-    <p style="color:var(--muted); margin:6px 0 0;">
-      Основа за RED SOFTWARE TEAM LTD: сървърен портфейл с idempotency защита, RNG proof и готовност за бъдеща сертификация/НАП.
-    </p>
-
-    <div class="wallet">
-      <div>
-        <div style="color:var(--muted); font-size:13px;">Играч: <code>player-demo-1</code></div>
-        <div style="font-size:24px; font-weight:800; margin-top:2px;">
-          <span id="balance">Натисни „Обнови баланс“</span> <span style="font-size:14px; color:var(--muted);">CRD</span>
-        </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>SKAYBET CASINO OFFICAL</h1>
+        <small>RED SOFTWARE TEAM LTD · Сървърен портфейл, RNG proof и Demoslot каталог</small>
       </div>
-      <button class="secondary" id="refreshBtn" type="button">Обнови баланс</button>
+      <div class="badges">
+        <span class="badge">DEMO_CREDITS_ONLY</span>
+        <span class="badge">NO REAL MONEY</span>
+      </div>
+    </header>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>RedVault 3x3 Demo (Сървърен спин)</h2>
+        <div class="row">
+          <label>Залог (CRD): <input id="stakeInput" type="number" min="1" step="1" value="10" style="width:110px" /></label>
+          <button id="spinBtn" class="primary">Завърти (Demo Spin)</button>
+          <button id="refreshWalletBtn">Обнови баланс</button>
+        </div>
+        <div class="reels">
+          <div class="reel" id="r0">COIN</div>
+          <div class="reel" id="r1">STAR</div>
+          <div class="reel" id="r2">VAULT</div>
+        </div>
+        <div id="spinStatus" class="meta">Готов за сървърен спин.</div>
+        <div id="spinProof" class="proof"></div>
+      </section>
+
+      <section class="card">
+        <h2>Портфейл &amp; Ledger (<span id="playerLabel">player-demo-1</span>)</h2>
+        <div class="balance" id="balanceDisplay">1000.00 CRD</div>
+        <div class="meta" style="margin-top:4px;">Idempotency защита на всеки рунд</div>
+        <table>
+          <thead>
+            <tr><th>Тип</th><th>Сума</th><th>Баланс след</th><th>Време</th></tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </section>
     </div>
 
     <section class="card">
-      <h2 style="margin:0; font-size:18px;">RedVault 3x3 Demo</h2>
-      <div class="controls">
-        <label for="stakeInput" style="color:var(--muted); font-size:14px;">Залог (CRD):</label>
-        <input id="stakeInput" type="number" min="1" step="1" value="10" />
-        <button id="spinBtn" type="button">Завърти (Demo Spin)</button>
+      <h2>Лоби — Доставчици и игри (Demoslot + Вътрешни)</h2>
+      <div class="filters">
+        <input id="searchInput" type="search" placeholder="Търси игра по име..." style="min-width:220px;flex:1" />
+        <select id="providerSelect">
+          <option value="">Всички доставчици</option>
+        </select>
+        <div class="tabs" id="categoryTabs">
+          <button class="active" data-cat="">All</button>
+          <button data-cat="slots">Slots</button>
+          <button data-cat="roulette">Roulette</button>
+          <button data-cat="blackjack">Blackjack</button>
+        </div>
       </div>
+      <div id="catalogSummary" class="meta" style="margin-bottom:10px;">Зареждане на каталога...</div>
+      <div class="games-grid" id="gamesGrid"></div>
+    </section>
+  </div>
 
-      <div class="reels" aria-live="polite">
-        <div class="reel" id="reel0">-</div>
-        <div class="reel" id="reel1">-</div>
-        <div class="reel" id="reel2">-</div>
+  <div class="modal-backdrop" id="gameModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <strong id="modalTitle">Игра</strong>
+          <span id="modalMeta" class="meta" style="margin-left:8px;"></span>
+        </div>
+        <button id="closeModalBtn">Затвори</button>
       </div>
-
-      <div class="status" id="status">Готов за тестов рунд.</div>
-      <div class="proof" id="proof"></div>
-    </section>
-
-    <section class="card">
-      <h2 style="margin:0; font-size:16px;">Последни транзакции (Ledger)</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Тип</th>
-            <th>Сума</th>
-            <th>Баланс след</th>
-            <th>Време</th>
-          </tr>
-        </thead>
-        <tbody id="historyBody">
-          <tr><td colspan="4" style="color:var(--muted);">Няма заредени записи.</td></tr>
-        </tbody>
-      </table>
-    </section>
-  </main>
+      <iframe id="gameIframe" title="Demoslot Game Frame" allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  </div>
 
   <script>
     const PLAYER_ID = "player-demo-1";
-    const balanceEl = document.getElementById("balance");
-    const stakeInput = document.getElementById("stakeInput");
-    const spinBtn = document.getElementById("spinBtn");
-    const refreshBtn = document.getElementById("refreshBtn");
-    const statusEl = document.getElementById("status");
-    const proofEl = document.getElementById("proof");
-    const historyBody = document.getElementById("historyBody");
-    const reelEls = [
-      document.getElementById("reel0"),
-      document.getElementById("reel1"),
-      document.getElementById("reel2")
-    ];
+    let allGames = [];
+    let selectedCategory = "";
+    let spinNonce = 1;
 
-    let nonce = 1;
-
-    function setStatus(text, kind = "") {
-      statusEl.textContent = text;
-      statusEl.className = `status ${kind}`.trim();
-    }
-
-    function renderHistory(entries = []) {
-      if (!entries.length) {
-        historyBody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">Няма транзакции.</td></tr>';
-        return;
-      }
-      historyBody.innerHTML = [...entries].reverse().slice(0, 10).map((e) => {
-        const time = new Date(e.createdAt).toLocaleTimeString("bg-BG");
-        return `<tr>
-          <td>${e.type}</td>
-          <td>${Number(e.amount).toFixed(2)} CRD</td>
-          <td>${Number(e.afterBalance).toFixed(2)} CRD</td>
-          <td>${time}</td>
-        </tr>`;
-      }).join("");
+    function fmtTime(iso) {
+      if (!iso) return "-";
+      const d = new Date(iso);
+      return Number.isNaN(d.getTime()) ? iso : d.toLocaleTimeString("bg-BG");
     }
 
     async function loadWallet() {
-      refreshBtn.disabled = true;
-      try {
-        const res = await fetch(`/api/demo/wallet/${encodeURIComponent(PLAYER_ID)}`);
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "WALLET_FETCH_FAILED");
-        balanceEl.textContent = Number(data.account.balance).toFixed(2);
-        renderHistory(data.history || []);
-        setStatus("Портфейлът е синхронизиран със сървъра.", "ok");
-      } catch (err) {
-        balanceEl.textContent = "Грешка";
-        setStatus(`Неуспешно зареждане на портфейла: ${err.message}`, "err");
-      } finally {
-        refreshBtn.disabled = false;
-      }
+      const res = await fetch(`/api/demo/wallet/${encodeURIComponent(PLAYER_ID)}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const bal = Number(data.account?.balance ?? 0).toFixed(2);
+      document.getElementById("balanceDisplay").textContent = `${bal} CRD`;
+      const tbody = document.getElementById("ledgerBody");
+      const history = Array.isArray(data.history) ? data.history.slice().reverse() : [];
+      tbody.innerHTML = history.slice(0, 8).map((tx) => `
+        <tr>
+          <td>${tx.type}</td>
+          <td>${Number(tx.amount).toFixed(2)} CRD</td>
+          <td>${Number(tx.balanceAfter).toFixed(2)} CRD</td>
+          <td>${fmtTime(tx.timestamp)}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="4" class="meta">Няма транзакции.</td></tr>`;
     }
 
-    async function runSpin() {
-      const stakeCredits = Number(stakeInput.value);
-      if (!Number.isFinite(stakeCredits) || stakeCredits <= 0) {
-        setStatus("Въведи валиден положителен демо залог.", "warn");
-        return;
-      }
-
-      spinBtn.disabled = true;
-      const idempotencyKey = `ui-spin-${Date.now()}-${nonce}`;
-
+    async function doSpin() {
+      const stakeCredits = Number(document.getElementById("stakeInput").value);
+      const idempotencyKey = `ui-${Date.now()}-${crypto.randomUUID()}`;
+      const btn = document.getElementById("spinBtn");
+      btn.disabled = true;
       try {
         const res = await fetch("/api/demo/spin", {
           method: "POST",
@@ -198,42 +216,125 @@
           body: JSON.stringify({
             playerId: PLAYER_ID,
             stakeCredits,
-            clientSeed: "browser-demo-seed",
-            nonce
+            clientSeed: "skaybet-browser-ui",
+            nonce: spinNonce++
           })
         });
         const data = await res.json();
         if (!res.ok) {
-          const msg = data.error === "GAME_DISABLED_BY_ADMIN"
-            ? "Играта REDVAULT_DEMO е временно спряна от администратор."
-            : `Спинът е отказан: ${data.error || res.status}`;
-          setStatus(msg, "warn");
+          document.getElementById("spinStatus").textContent = `Грешка: ${data.error || res.status}`;
           return;
         }
-
-        const reels = data.spin?.reels || ["-", "-", "-"];
-        reelEls.forEach((el, idx) => { el.textContent = reels[idx] || "-"; });
-        balanceEl.textContent = Number(data.balance).toFixed(2);
-
-        const payout = Number(data.spin?.payoutCredits || 0);
-        if (payout > 0) {
-          setStatus(`Печалба: ${payout.toFixed(2)} CRD (${data.spin.winType})`, "ok");
-        } else {
-          setStatus(`Без печалба (${data.spin.winType}). Списан залог: ${stakeCredits.toFixed(2)} CRD.`, "");
-        }
-
-        proofEl.textContent = `Round: ${data.roundId} | seedHash: ${data.spin?.proof?.serverSeedHash || "-"}`;
-        nonce += 1;
+        const reels = data.spin?.reels || ["COIN", "STAR", "VAULT"];
+        document.getElementById("r0").textContent = reels[0] || "-";
+        document.getElementById("r1").textContent = reels[1] || "-";
+        document.getElementById("r2").textContent = reels[2] || "-";
+        document.getElementById("spinStatus").textContent =
+          `Печалба: ${Number(data.spin?.payoutCredits || 0).toFixed(2)} CRD (${data.spin?.winType || "NONE"})`;
+        document.getElementById("spinProof").textContent =
+          `Round: ${data.roundId} | seedHash: ${data.spin?.proof?.seedHash || "-"}`;
         await loadWallet();
-      } catch (err) {
-        setStatus(`Мрежова грешка при спин: ${err.message}`, "err");
       } finally {
-        spinBtn.disabled = false;
+        btn.disabled = false;
       }
     }
 
-    refreshBtn.addEventListener("click", loadWallet);
-    spinBtn.addEventListener("click", runSpin);
+    function renderGames() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const providerId = document.getElementById("providerSelect").value;
+      const filtered = allGames.filter((g) => {
+        if (g.enabled === false) return false;
+        if (providerId && g.providerId !== providerId) return false;
+        if (selectedCategory && String(g.category || "").toLowerCase() !== selectedCategory) return false;
+        if (q && !String(g.title || "").toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById("catalogSummary").textContent =
+        `Показани игри: ${filtered.length} от ${allGames.length} (DEMO_CREDITS_ONLY)`;
+
+      const grid = document.getElementById("gamesGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="meta">Няма съвпадащи игри по зададените филтри.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((g, idx) => `
+        <div class="game-tile">
+          <div>
+            ${g.thumbnailUrl ? `<img src="${g.thumbnailUrl}" alt="${g.title}" loading="lazy" />` : ""}
+            <div style="font-weight:700;margin-top:6px;">${g.title}</div>
+            <div class="meta">${g.providerName || g.providerId} · ${g.category || "slots"}</div>
+          </div>
+          <button data-game-idx="${idx}">Отвори демо</button>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll("button[data-game-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const game = filtered[Number(btn.dataset.gameIdx)];
+          openGameModal(game);
+        });
+      });
+    }
+
+    function openGameModal(game) {
+      if (!game.embedUrl) {
+        document.getElementById("stakeInput").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("spinStatus").textContent =
+          `Избрана вътрешна игра: ${game.title} — използвай панела за сървърен спин.`;
+        return;
+      }
+      document.getElementById("modalTitle").textContent = game.title;
+      document.getElementById("modalMeta").textContent = `${game.providerName || game.providerId} · DEMO_CREDITS_ONLY`;
+      document.getElementById("gameIframe").src = game.embedUrl;
+      document.getElementById("gameModal").classList.add("open");
+    }
+
+    function closeGameModal() {
+      document.getElementById("gameModal").classList.remove("open");
+      document.getElementById("gameIframe").src = "about:blank";
+    }
+
+    async function loadCatalog() {
+      const [provRes, gamesRes] = await Promise.all([
+        fetch("/api/catalog/providers"),
+        fetch("/api/catalog/games")
+      ]);
+      if (provRes.ok) {
+        const provData = await provRes.json();
+        const select = document.getElementById("providerSelect");
+        const prev = select.value;
+        select.innerHTML = `<option value="">Всички доставчици</option>` +
+          (provData.providers || []).map((p) => `<option value="${p.id}">${p.name}</option>`).join("");
+        select.value = prev;
+      }
+      if (gamesRes.ok) {
+        const gamesData = await gamesRes.json();
+        allGames = gamesData.games || [];
+      }
+      renderGames();
+    }
+
+    document.getElementById("spinBtn").addEventListener("click", doSpin);
+    document.getElementById("refreshWalletBtn").addEventListener("click", loadWallet);
+    document.getElementById("searchInput").addEventListener("input", renderGames);
+    document.getElementById("providerSelect").addEventListener("change", renderGames);
+    document.getElementById("closeModalBtn").addEventListener("click", closeGameModal);
+    document.getElementById("gameModal").addEventListener("click", (e) => {
+      if (e.target.id === "gameModal") closeGameModal();
+    });
+    document.querySelectorAll("#categoryTabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#categoryTabs button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedCategory = btn.dataset.cat || "";
+        renderGames();
+      });
+    });
+
+    loadWallet();
+    loadCatalog();
   </script>
 </body>
 </html>

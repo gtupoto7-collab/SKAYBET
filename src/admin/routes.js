@@ -135,14 +135,70 @@ function extractBearerToken(req) {
   return typeof headerToken === "string" ? headerToken.trim() : "";
 }
 
-function createAdminHandler(adminService, readJsonBody, sendJson, catalog = null) {
+function createAdminHandler(adminService, readJsonBody, sendJson, catalog = null, options = {}) {
+  const maxFailedAttempts = Number(options.maxFailedAttempts) || 5;
+  const windowMs = Number(options.windowMs) || 60 * 1000;
+  const demoslotAdapter = options.demoslotAdapter || null;
+  const failedAttempts = new Map();
+
+  function getClientKey(req) {
+    const xff = req.headers["x-forwarded-for"];
+    if (typeof xff === "string" && xff.trim()) {
+      return xff.split(",")[0].trim();
+    }
+    return req.socket?.remoteAddress || "unknown";
+  }
+
+  function checkRateLimit(key, now = Date.now()) {
+    const record = failedAttempts.get(key);
+    if (!record) return { limited: false, retryAfterSec: 0 };
+    if (now - record.firstAttemptAt > windowMs) {
+      failedAttempts.delete(key);
+      return { limited: false, retryAfterSec: 0 };
+    }
+    if (record.count >= maxFailedAttempts) {
+      const retryAfterSec = Math.max(1, Math.ceil((windowMs - (now - record.firstAttemptAt)) / 1000));
+      return { limited: true, retryAfterSec };
+    }
+    return { limited: false, retryAfterSec: 0 };
+  }
+
+  function recordFailedAttempt(key, now = Date.now()) {
+    const current = failedAttempts.get(key);
+    if (!current || now - current.firstAttemptAt > windowMs) {
+      failedAttempts.set(key, { count: 1, firstAttemptAt: now });
+      return;
+    }
+    current.count += 1;
+  }
+
   return async function handleAdminRequest(req, res, cleanUrl) {
     const method = req.method || "GET";
+    const clientKey = getClientKey(req);
+    const now = Date.now();
+
+    const rateState = checkRateLimit(clientKey, now);
+    if (rateState.limited) {
+      res.setHeader("Retry-After", String(rateState.retryAfterSec));
+      adminService.recordAudit({
+        actor: clientKey,
+        action: "ADMIN_RATE_LIMIT",
+        target: cleanUrl,
+        outcome: "RATE_LIMITED",
+        details: { retryAfterSec: rateState.retryAfterSec, method }
+      });
+      return sendJson(res, 429, {
+        error: "ADMIN_RATE_LIMITED",
+        retryAfterSec: rateState.retryAfterSec
+      });
+    }
+
     const token = extractBearerToken(req);
 
     if (!adminService.verifyToken(token)) {
+      recordFailedAttempt(clientKey, now);
       adminService.recordAudit({
-        actor: req.socket?.remoteAddress || "unknown",
+        actor: clientKey,
         action: "ADMIN_AUTH_CHECK",
         target: cleanUrl,
         outcome: "UNAUTHORIZED",
@@ -150,6 +206,8 @@ function createAdminHandler(adminService, readJsonBody, sendJson, catalog = null
       });
       return sendJson(res, 401, { error: "ADMIN_UNAUTHORIZED" });
     }
+
+    failedAttempts.delete(clientKey);
 
     const actor = typeof req.headers["x-admin-actor"] === "string" && req.headers["x-admin-actor"].trim()
       ? req.headers["x-admin-actor"].trim()
@@ -218,6 +276,50 @@ function createAdminHandler(adminService, readJsonBody, sendJson, catalog = null
           PROVIDER_NOT_FOUND: 404
         };
         return sendJson(res, statusMap[code] || 500, { error: code });
+      }
+    }
+
+    if (method === "POST" && cleanUrl === "/api/admin/catalog/sync-demoslot") {
+      if (!catalog || !demoslotAdapter) {
+        return sendJson(res, 503, { error: "DEMOSLOT_SYNC_NOT_CONFIGURED" });
+      }
+      try {
+        const body = await readJsonBody(req);
+        const maxPages = Math.max(1, Math.min(20, Number(body.maxPages) || 5));
+        const limit = Math.max(1, Math.min(250, Number(body.limit) || 100));
+        const provider = typeof body.provider === "string" ? body.provider.trim() : "";
+
+        const syncResult = await demoslotAdapter.syncIntoCatalog(catalog, {
+          maxPages,
+          limit,
+          provider
+        });
+
+        const audit = adminService.recordAudit({
+          actor,
+          action: "DEMOSLOT_CATALOG_SYNC",
+          target: "DEMOSLOT",
+          outcome: "ALLOWED",
+          details: { maxPages, limit, provider, ...syncResult }
+        });
+
+        return sendJson(res, 200, {
+          mode: "DEMO_CREDITS_ONLY",
+          realMoneyEnabled: false,
+          sync: syncResult,
+          audit
+        });
+      } catch (err) {
+        const code = err.code || err.message || "DEMOSLOT_SYNC_ERROR";
+        adminService.recordAudit({
+          actor,
+          action: "DEMOSLOT_CATALOG_SYNC",
+          target: "DEMOSLOT",
+          outcome: "ERROR",
+          details: { error: code }
+        });
+        const status = code === "INVALID_JSON" ? 400 : 502;
+        return sendJson(res, status, { error: code });
       }
     }
 
