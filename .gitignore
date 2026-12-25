@@ -1,0 +1,5 @@
+node_modules/
+src/database/*.tmp
+src/database/demo-ledger.json
+src/database/admin-audit.json
+src/database/games-config.json

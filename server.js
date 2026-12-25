@@ -1,0 +1,209 @@
+const http = require("http");
+const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
+
+const { DemoWalletLedger } = require("./src/wallet/ledger");
+const { playRedVaultDemo } = require("./src/games/redVaultGame");
+const { AdminService, createAdminHandler } = require("./src/admin/routes");
+
+const PORT = process.env.PORT || 8080;
+const PUBLIC_DIR = path.join(__dirname, "public");
+
+const ledger = new DemoWalletLedger();
+const adminService = new AdminService();
+
+const MIME = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".svg": "image/svg+xml"
+};
+
+function sendJson(res, statusCode, payload) {
+  res.writeHead(statusCode, { "Content-Type": "application/json; charset=utf-8" });
+  res.end(JSON.stringify(payload));
+}
+
+function readJsonBody(req, maxBytes = 64 * 1024) {
+  return new Promise((resolve, reject) => {
+    let raw = "";
+    let bytes = 0;
+
+    req.on("data", (chunk) => {
+      bytes += chunk.length;
+      if (bytes > maxBytes) {
+        reject(new Error("BODY_TOO_LARGE"));
+        req.destroy();
+        return;
+      }
+      raw += chunk.toString("utf8");
+    });
+
+    req.on("end", () => {
+      if (!raw.trim()) return resolve({});
+      try {
+        resolve(JSON.parse(raw));
+      } catch (_) {
+        reject(new Error("INVALID_JSON"));
+      }
+    });
+
+    req.on("error", reject);
+  });
+}
+
+const handleAdminRequest = createAdminHandler(adminService, readJsonBody, sendJson);
+
+const server = http.createServer(async (req, res) => {
+  const method = req.method || "GET";
+  const cleanUrl = (req.url || "/").split("?")[0];
+
+  if (cleanUrl.startsWith("/api/admin/")) {
+    const handled = await handleAdminRequest(req, res, cleanUrl);
+    if (handled !== false) return;
+  }
+
+  if (method === "GET" && cleanUrl === "/api/health") {
+    return sendJson(res, 200, {
+      project: "SKAYBET CASINO PRO V1",
+      mode: "DEMO_CREDITS_ONLY",
+      realMoneyEnabled: false,
+      timestamp: new Date().toISOString()
+    });
+  }
+
+  const walletMatch = cleanUrl.match(/^\/api\/demo\/wallet\/([^/]+)$/);
+  if (method === "GET" && walletMatch) {
+    const playerId = decodeURIComponent(walletMatch[1]);
+    try {
+      const account = ledger.ensureAccount(playerId);
+      const history = ledger.getHistory(playerId, 20);
+      return sendJson(res, 200, {
+        mode: "DEMO_CREDITS_ONLY",
+        realMoneyEnabled: false,
+        account,
+        history
+      });
+    } catch (err) {
+      return sendJson(res, 400, { error: err.message || "WALLET_ERROR" });
+    }
+  }
+
+  if (method === "POST" && cleanUrl === "/api/demo/spin") {
+    try {
+      const gameState = adminService.games.REDVAULT_DEMO;
+      if (!gameState || !gameState.enabled) {
+        return sendJson(res, 423, { error: "GAME_DISABLED_BY_ADMIN" });
+      }
+
+      const body = await readJsonBody(req);
+      const playerId = typeof body.playerId === "string" && body.playerId.trim()
+        ? body.playerId.trim()
+        : "player-demo-1";
+      const stakeCredits = Number(body.stakeCredits);
+      const clientSeed = typeof body.clientSeed === "string" && body.clientSeed.trim()
+        ? body.clientSeed.trim()
+        : "demo-client";
+      const nonce = Number.isInteger(body.nonce) && body.nonce > 0 ? body.nonce : 1;
+
+      const headerKey = req.headers["idempotency-key"];
+      const idempotencyKey =
+        (typeof headerKey === "string" && headerKey.trim()) ||
+        (typeof body.idempotencyKey === "string" && body.idempotencyKey.trim()) ||
+        null;
+
+      if (!idempotencyKey) {
+        return sendJson(res, 400, { error: "IDEMPOTENCY_KEY_REQUIRED" });
+      }
+
+      if (!Number.isFinite(stakeCredits) || stakeCredits <= 0) {
+        return sendJson(res, 400, { error: "INVALID_DEMO_STAKE" });
+      }
+
+      const roundId = `rnd_${crypto.randomUUID()}`;
+
+      const stakeTx = ledger.postEntry({
+        idempotencyKey: `${idempotencyKey}:stake`,
+        playerId,
+        type: "STAKE",
+        amount: stakeCredits,
+        referenceId: roundId,
+        meta: { game: "REDVAULT_DEMO", nonce }
+      });
+
+      const spin = playRedVaultDemo({
+        stakeCredits,
+        clientSeed,
+        nonce
+      });
+
+      let payoutTx = null;
+      let finalBalance = stakeTx.balance;
+
+      if (spin.payoutCredits > 0) {
+        payoutTx = ledger.postEntry({
+          idempotencyKey: `${idempotencyKey}:payout`,
+          playerId,
+          type: "PAYOUT",
+          amount: spin.payoutCredits,
+          referenceId: roundId,
+          meta: { game: "REDVAULT_DEMO", winType: spin.winType, nonce }
+        });
+        finalBalance = payoutTx.balance;
+      }
+
+      return sendJson(res, 200, {
+        mode: "DEMO_CREDITS_ONLY",
+        realMoneyEnabled: false,
+        roundId,
+        playerId,
+        idempotentReplay: Boolean(stakeTx.idempotentReplay && (!payoutTx || payoutTx.idempotentReplay)),
+        balance: finalBalance,
+        stakeTx: stakeTx.entry,
+        payoutTx: payoutTx ? payoutTx.entry : null,
+        spin
+      });
+    } catch (err) {
+      const code = err.code || err.message || "SPIN_ERROR";
+      const statusMap = {
+        BODY_TOO_LARGE: 413,
+        INVALID_JSON: 400,
+        IDEMPOTENCY_KEY_REQUIRED: 400,
+        INVALID_DEMO_STAKE: 400,
+        INSUFFICIENT_DEMO_CREDITS: 409,
+        IDEMPOTENCY_KEY_CONFLICT: 409
+      };
+      return sendJson(res, statusMap[code] || 500, { error: code });
+    }
+  }
+
+  if (method !== "GET" && method !== "HEAD") {
+    return sendJson(res, 405, { error: "METHOD_NOT_ALLOWED" });
+  }
+
+  const relPath = cleanUrl === "/" ? "index.html" : cleanUrl.replace(/^\/+/, "");
+  const filePath = path.join(PUBLIC_DIR, relPath);
+
+  if (!filePath.startsWith(PUBLIC_DIR)) {
+    res.writeHead(403);
+    return res.end("Forbidden");
+  }
+
+  fs.readFile(filePath, (err, data) => {
+    if (err) {
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+      return res.end("Not found");
+    }
+    const ext = path.extname(filePath).toLowerCase();
+    res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream" });
+    res.end(data);
+  });
+});
+
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`SKAYBET PRO V1 running at http://localhost:${PORT}`);
+});
