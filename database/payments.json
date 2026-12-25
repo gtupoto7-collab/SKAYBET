@@ -1,3 +1,15 @@
 {
-  "transactions": []
+  "transactions": [
+    {
+      "id": "PAY_800a6bb4-2598-4de5-ae05-f9f76b771ee9",
+      "userId": "TEST_USER",
+      "amount": 10,
+      "currency": "EUR",
+      "status": "pending",
+      "provider": null,
+      "providerPaymentId": null,
+      "createdAt": "2026-12-25T18:14:19.278Z",
+      "confirmedAt": null
+    }
+  ]
 }

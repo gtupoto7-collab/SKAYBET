@@ -1,3 +1,4 @@
+const { registerAllPaymentRoutes } = require("./src/payments/registerAll");
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
