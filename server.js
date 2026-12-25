@@ -80,7 +80,7 @@ function serveOriginalsStatic(req, res, cleanUrl) {
     return false;
   }
 
-  let relPath = cleanUrl.slice("/games/originals".length).replace(/^/+/, "");
+  let relPath = cleanUrl.slice("/games/originals".length).replace(/^\/+/, "");
   if (!relPath) relPath = "engine/index.html";
 
   let filePath = path.resolve(ORIGINALS_ROOT, relPath);
