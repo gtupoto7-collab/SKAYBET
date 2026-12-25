@@ -6,15 +6,19 @@
   <title>SKAYBET CASINO</title>
   <style>
     :root {
-      --bg: #07080d;
-      --panel: rgba(17, 20, 31, 0.84);
-      --border: rgba(245, 196, 94, 0.25);
-      --gold: #f5c45e;
-      --gold-2: #ffdf8e;
-      --ruby: #e11d48;
-      --emerald: #10b981;
-      --text: #f4f6fb;
-      --muted: #9aa3b8;
+      --bg: #0b0518;
+      --bg-2: #16092e;
+      --panel: rgba(24, 11, 48, 0.88);
+      --panel-2: rgba(36, 16, 70, 0.92);
+      --border: rgba(255, 204, 77, 0.34);
+      --gold: #ffcc4d;
+      --gold-2: #fff0a8;
+      --pink: #ff2a85;
+      --violet: #7c3aed;
+      --green: #16a34a;
+      --green-2: #22c55e;
+      --text: #f8f7ff;
+      --muted: #b7aed4;
     }
 
     * { box-sizing: border-box; }
@@ -22,282 +26,666 @@
     html, body {
       margin: 0;
       min-height: 100%;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255, 42, 133, 0.25), transparent 36%),
+        radial-gradient(circle at 78% 12%, rgba(124, 58, 237, 0.34), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(255, 204, 77, 0.14), transparent 48%),
+        linear-gradient(180deg, var(--bg-2), var(--bg));
       color: var(--text);
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      overflow-x: hidden;
     }
 
-    .fx-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(225, 29, 72, 0.22), transparent 42%),
-        radial-gradient(circle at 82% 18%, rgba(245, 196, 94, 0.20), transparent 45%),
-        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.10), transparent 50%),
-        var(--bg);
-    }
+    a { color: inherit; text-decoration: none; }
 
-    .fx-grid {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background-image:
-        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(ellipse at center, black 35%, transparent 82%);
-    }
-
-    .wrap {
-      max-width: 1180px;
+    .app {
+      max-width: 1400px;
       margin: 0 auto;
-      padding: 24px 20px 64px;
+      padding: 12px 14px 28px;
     }
 
+    /* Topbar */
     .topbar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 14px 18px;
-      border-radius: 16px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
       gap: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      padding: 10px 16px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, rgba(20, 8, 42, 0.96), rgba(45, 14, 84, 0.92));
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+      flex-wrap: wrap;
     }
 
-    .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--ruby), #7f1d1d 55%, var(--gold));
-      box-shadow: 0 0 24px rgba(225, 29, 72, 0.45);
-      font-size: 16px;
+    .logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+
+    .logo .crown {
+      font-size: 13px;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .logo .main {
+      font-size: 21px;
+      background: linear-gradient(180deg, #fff6bd, var(--gold) 55%, #d97706);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 18px rgba(255, 204, 77, 0.25);
+    }
+
+    .logo .sub {
+      font-size: 10px;
+      color: var(--gold-2);
+      letter-spacing: 0.22em;
+      margin-top: 2px;
     }
 
     .nav {
       display: flex;
+      align-items: center;
+      gap: 6px;
       flex-wrap: wrap;
-      gap: 10px;
     }
 
     .nav a {
-      color: var(--text);
-      text-decoration: none;
-      font-size: 14px;
-      padding: 9px 14px;
+      padding: 8px 12px;
       border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.09);
-      background: rgba(255,255,255,0.03);
-      transition: 0.2s ease;
-    }
-
-    .nav a:hover {
-      border-color: var(--gold);
-      transform: translateY(-1px);
-      box-shadow: 0 0 18px rgba(245, 196, 94, 0.22);
-    }
-
-    .pill-status {
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.05em;
-      color: #fde68a;
-      background: rgba(245, 196, 94, 0.12);
-      border: 1px solid rgba(245, 196, 94, 0.4);
+      color: #efeaff;
+      border: 1px solid transparent;
+      transition: 0.18s ease;
     }
 
-    .hero {
-      margin-top: 28px;
-      padding: 36px 30px;
-      border-radius: 24px;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(145deg, rgba(22, 26, 41, 0.92), rgba(10, 12, 20, 0.95));
-      border: 1px solid var(--border);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      border-radius: 24px;
-      padding: 1px;
-      background: linear-gradient(120deg, transparent, rgba(245,196,94,0.65), rgba(225,29,72,0.55), transparent);
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-    }
-
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(32px, 5vw, 54px);
-      line-height: 1.05;
-      background: linear-gradient(90deg, #ffffff 0%, var(--gold-2) 55%, #fda4af 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .lead {
-      margin: 0 0 24px;
-      max-width: 700px;
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.6;
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 20px;
-      border-radius: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: 0.22s ease;
-    }
-
-    .btn-gold {
-      color: #161105;
-      background: linear-gradient(135deg, var(--gold-2), var(--gold));
-      box-shadow: 0 10px 28px rgba(245, 196, 94, 0.32);
-    }
-
-    .btn-gold:hover { transform: translateY(-2px); }
-
-    .btn-ghost {
-      color: var(--text);
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.14);
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--gold);
-      background: rgba(245, 196, 94, 0.08);
-    }
-
-    .grid {
-      margin-top: 24px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      padding: 22px;
-      border-radius: 18px;
-      background: var(--panel);
-      border: 1px solid rgba(255,255,255,0.08);
-      backdrop-filter: blur(12px);
-      transition: 0.24s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(245, 196, 94, 0.55);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(245, 196, 94, 0.12);
-    }
-
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 18px;
+    .nav a:hover, .nav a.active {
+      background: rgba(255, 204, 77, 0.14);
+      border-color: rgba(255, 204, 77, 0.45);
       color: var(--gold-2);
     }
 
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.55;
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .tag {
+    .balance-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(10, 4, 24, 0.85);
+      border: 1px solid rgba(255, 204, 77, 0.45);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .coin {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: #2b1600;
+      background: linear-gradient(135deg, #fff3b0, #f59e0b);
+    }
+
+    .btn-deposit {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid #86efac;
+      background: linear-gradient(180deg, var(--green-2), var(--green));
+      color: #06210f;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.35);
+    }
+
+    .icon-pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 14px;
+    }
+
+    /* Main 3-column shell */
+    .shell {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 205px minmax(0, 1fr) 250px;
+      gap: 12px;
+      align-items: start;
+    }
+
+    /* Left sidebar */
+    .sidebar-left {
+      background: var(--panel);
+      border: 1px solid rgba(255, 204, 77, 0.22);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cat-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      text-align: left;
+      transition: 0.18s ease;
+    }
+
+    .cat-btn:hover, .cat-btn.active {
+      background: linear-gradient(90deg, rgba(255, 42, 133, 0.24), rgba(255, 204, 77, 0.18));
+      border-color: var(--gold);
+      color: var(--gold-2);
+    }
+
+    .jackpot-box {
+      margin-top: 10px;
+      padding: 14px 12px;
+      border-radius: 14px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(64, 17, 110, 0.92), rgba(25, 7, 52, 0.96));
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 24px rgba(255, 204, 77, 0.22);
+    }
+
+    .jackpot-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    .jackpot-val {
+      margin-top: 4px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff6bd;
+    }
+
+    /* Center column */
+    .center {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      min-height: 290px;
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 1.5px solid rgba(255, 204, 77, 0.55);
+      background:
+        radial-gradient(circle at 72% 45%, rgba(255, 42, 133, 0.42), transparent 42%),
+        radial-gradient(circle at 30% 35%, rgba(124, 58, 237, 0.55), transparent 52%),
+        linear-gradient(125deg, #1b093b 0%, #3b0d5e 52%, #190733 100%);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 4.4vw, 54px);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: 0.03em;
+      background: linear-gradient(180deg, #ffffff, var(--gold) 58%, #f59e0b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55));
+    }
+
+    .hero-sub {
+      margin-top: 4px;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--gold-2);
+      letter-spacing: 0.24em;
+    }
+
+    .hero-copy {
+      margin: 12px 0 18px;
+      max-width: 520px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #f3e8ff;
+      line-height: 1.45;
+    }
+
+    .cta-play {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #261200;
+      background: linear-gradient(180deg, #fff3a1, var(--gold) 55%, #ea580c);
+      border: 2px solid #fff7cc;
+      box-shadow: 0 0 28px rgba(255, 204, 77, 0.55);
+      transition: 0.2s ease;
+    }
+
+    .cta-play:hover { transform: translateY(-2px) scale(1.02); }
+
+    .section-card {
+      background: var(--panel);
+      border: 1px solid rgba(255, 204, 77, 0.22);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: var(--gold-2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-head a {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .games-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .game-tile {
+      position: relative;
+      min-height: 124px;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 204, 77, 0.45);
+      background: var(--panel-2);
+      transition: 0.2s ease;
+    }
+
+    .game-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-2);
+      box-shadow: 0 10px 24px rgba(255, 42, 133, 0.25);
+    }
+
+    .game-tile .badge {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.55);
+      color: var(--gold-2);
+    }
+
+    .game-tile .name {
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.15;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .t-danube { background: linear-gradient(160deg, #78350f, #1e1b4b); }
+    .t-ruby { background: linear-gradient(160deg, #9f1239, #3b0764); }
+    .t-dragon { background: linear-gradient(160deg, #b45309, #450a0a); }
+    .t-pharaoh { background: linear-gradient(160deg, #92400e, #172554); }
+    .t-neon { background: linear-gradient(160deg, #6d28d9, #be185d); }
+    .t-sea { background: linear-gradient(160deg, #0369a1, #1e1b4b); }
+    .t-viking { background: linear-gradient(160deg, #334155, #7c2d12); }
+    .t-sahara { background: linear-gradient(160deg, #a16207, #431407); }
+    .t-cyber { background: linear-gradient(160deg, #1d4ed8, #4c1d95); }
+    .t-moon { background: linear-gradient(160deg, #5b21b6, #0f172a); }
+    .t-jungle { background: linear-gradient(160deg, #15803d, #14532d); }
+    .t-arctic { background: linear-gradient(160deg, #0284c7, #0f172a); }
+
+    /* Right sidebar */
+    .sidebar-right {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .side-box {
+      background: var(--panel);
+      border: 1px solid rgba(255, 204, 77, 0.25);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .side-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: var(--gold-2);
+      margin-bottom: 10px;
+    }
+
+    .live-dot {
+      color: #ff4d6d;
+    }
+
+    .live-preview {
+      border-radius: 12px;
+      padding: 14px;
+      background: linear-gradient(135deg, rgba(190, 24, 93, 0.45), rgba(30, 27, 75, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .promo-card {
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      background: linear-gradient(160deg, rgba(124, 58, 237, 0.45), rgba(245, 158, 11, 0.22));
+      border: 1px solid rgba(255, 204, 77, 0.45);
+    }
+
+    .promo-big {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--gold-2);
+    }
+
+    .btn-mini {
       display: inline-block;
-      margin-top: 14px;
-      padding: 5px 10px;
+      margin-top: 8px;
+      padding: 7px 14px;
       border-radius: 8px;
       font-size: 12px;
-      font-weight: 700;
-      color: #a7f3d0;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-weight: 800;
+      color: #1d1000;
+      background: linear-gradient(180deg, #fff1a8, var(--gold));
+    }
+
+    .win-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .win-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .win-amt {
+      color: var(--gold-2);
+      font-weight: 800;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 14px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1px solid rgba(255, 204, 77, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .trust {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1120px) {
+      .shell { grid-template-columns: 1fr; }
+      .games-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .games-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
 <body>
-  <div class="fx-bg"></div>
-  <div class="fx-grid"></div>
-
-  <div class="wrap">
+  <div class="app">
     <header class="topbar">
-      <div class="brand">
-        <div class="brand-badge">SB</div>
-        <div>SKAYBET CASINO</div>
-      </div>
+      <a class="logo" href="/">
+        <span class="crown">♛</span>
+        <span class="main">SKAYBET</span>
+        <span class="sub">CASINO</span>
+      </a>
 
       <nav class="nav">
+        <a class="active" href="/">Начало</a>
         <a href="/demo-games/">Игри</a>
-        <a href="/games/originals/engine/">Оригинали</a>
-        <a href="/api/health">Health</a>
+        <a href="/games/originals/engine/">Live Казино</a>
+        <a href="/demo-games/">Спорт</a>
+        <a href="#promos">Промоции</a>
+        <a href="#vip">VIP Клуб</a>
       </nav>
 
-      <div class="pill-status">SKAYBET CASINO</div>
+      <div class="top-actions">
+        <div class="balance-box">
+          <span class="coin">€</span>
+          <span id="balanceVal">1000.00</span>
+        </div>
+        <a class="btn-deposit" href="/games/originals/engine/">ДЕПОЗИТ</a>
+        <a class="icon-pill" href="/api/health" title="API Health">⚙</a>
+        <span class="icon-pill" title="BG">🇧🇬</span>
+      </div>
     </header>
 
-    <section class="hero">
-      <h1>SKAYBET CASINO</h1>
-      <p class="lead">
-        Тъмен златно-рубинен лоби интерфейс за залите, колекцията с игри и вътрешния двигател.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href="/demo-games/">Отвори игрите</a>
-        <a class="btn btn-ghost" href="/games/originals/engine/">Оригинали</a>
-      </div>
-    </section>
+    <div class="shell">
+      <aside class="sidebar-left">
+        <button class="cat-btn active" type="button">★ ТОП ИГРИ</button>
+        <a class="cat-btn" href="/demo-games/">✦ НОВИ ИГРИ</a>
+        <a class="cat-btn" href="/demo-games/">♦ СЛОТОВЕ</a>
+        <a class="cat-btn" href="/games/originals/engine/">◎ РУЛЕТКА</a>
+        <a class="cat-btn" href="/games/originals/engine/">♠ БЛЕКДЖАК</a>
+        <a class="cat-btn" href="/demo-games/">🎲 ЗАР КОСТИ</a>
+        <a class="cat-btn" href="#promos">🎁 ПРОМОЦИИ</a>
+        <a class="cat-btn" href="#vip">♛ VIP КЛУБ</a>
+        <a class="cat-btn" href="/api/health">🎧 ПОМОЩ</a>
 
-    <section class="grid">
-      <article class="card">
-        <h3>Зала 1</h3>
-        <p>Бърз достъп до основните заглавия и визуални ефекти.</p>
-        <span class="tag">LIVE UI</span>
-      </article>
-      <article class="card">
-        <h3>Зала 2</h3>
-        <p>Свързан вход към оригиналния двигател и сървърния ledger.</p>
-        <span class="tag">ENGINE</span>
-      </article>
-      <article class="card">
-        <h3>Статус</h3>
-        <p>Готов за довършване след документите и проверките.</p>
-        <span class="tag">READY</span>
-      </article>
-    </section>
+        <div class="jackpot-box">
+          <div class="jackpot-label">♛ ДЖАКПОТ</div>
+          <div class="jackpot-val" id="jackpotVal">284,732.50 лв.</div>
+        </div>
+      </aside>
+
+      <main class="center">
+        <section class="hero-banner">
+          <div class="hero-title">SKAYBET</div>
+          <div class="hero-sub">CASINO</div>
+          <p class="hero-copy">ИГРАЙ ГОЛЕМИ ПЕЧАЛБИ! ИЗЖИВЕЙ НЕЗАБРАВИМОТО!</p>
+          <a class="cta-play" href="/demo-games/">ИГРАЙ СЕГА »</a>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <h2>♦ ТОП ИГРИ</h2>
+            <a href="/demo-games/">Виж всички →</a>
+          </div>
+          <div class="games-row">
+            <a class="game-tile t-danube" href="/demo-games/01-ruby-seven.html">
+              <span class="badge">TOP</span>
+              <span class="name">Golden Danube</span>
+            </a>
+            <a class="game-tile t-ruby" href="/demo-games/01-ruby-seven.html">
+              <span class="badge">HOT</span>
+              <span class="name">Ruby Tempest</span>
+            </a>
+            <a class="game-tile t-dragon" href="/demo-games/">
+              <span class="badge">777</span>
+              <span class="name">Dragon Treasury</span>
+            </a>
+            <a class="game-tile t-pharaoh" href="/demo-games/">
+              <span class="badge">VIP</span>
+              <span class="name">Midnight Pharaoh</span>
+            </a>
+            <a class="game-tile t-neon" href="/games/originals/engine/">
+              <span class="badge">NEW</span>
+              <span class="name">Neon Jackpot</span>
+            </a>
+            <a class="game-tile t-sea" href="/demo-games/">
+              <span class="badge">BG</span>
+              <span class="name">Black Sea Fortune</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="section-card" id="vip">
+          <div class="section-head">
+            <h2>✦ НОВИ ИГРИ</h2>
+            <a href="/demo-games/">Виж всички →</a>
+          </div>
+          <div class="games-row">
+            <a class="game-tile t-viking" href="/demo-games/">
+              <span class="badge">NEW</span>
+              <span class="name">Viking Gold</span>
+            </a>
+            <a class="game-tile t-sahara" href="/demo-games/">
+              <span class="badge">NEW</span>
+              <span class="name">Sahara Secrets</span>
+            </a>
+            <a class="game-tile t-cyber" href="/games/originals/engine/">
+              <span class="badge">3D</span>
+              <span class="name">Cyber Fortune</span>
+            </a>
+            <a class="game-tile t-moon" href="/demo-games/">
+              <span class="badge">X100</span>
+              <span class="name">Moonlight Gems</span>
+            </a>
+            <a class="game-tile t-jungle" href="/demo-games/">
+              <span class="badge">WILD</span>
+              <span class="name">Jungle Emperor</span>
+            </a>
+            <a class="game-tile t-arctic" href="/demo-games/">
+              <span class="badge">MAX</span>
+              <span class="name">Arctic Treasure</span>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <aside class="sidebar-right">
+        <div class="side-box">
+          <div class="side-title">
+            <span>◉ LIVE КАЗИНО</span>
+            <span class="live-dot">● LIVE</span>
+          </div>
+          <div class="live-preview">
+            <strong>VIP Roulette &amp; Tables</strong>
+            <span style="font-size:12px;color:#e9d5ff;">Активни маси в реално време</span>
+            <a class="btn-mini" href="/games/originals/engine/">Гледай на живо →</a>
+          </div>
+        </div>
+
+        <div class="side-box" id="promos">
+          <div class="side-title"><span>🎁 АКТУАЛНИ ПРОМОЦИИ</span></div>
+          <div class="promo-card">
+            <div style="font-size:12px;font-weight:800;">БОНУС ДО</div>
+            <div class="promo-big">200%</div>
+            <div style="font-size:12px;color:#fef08a;">+ 100 FREE SPINS</div>
+            <a class="btn-mini" href="/demo-games/">Вземи сега →</a>
+          </div>
+        </div>
+
+        <div class="side-box">
+          <div class="side-title"><span>🏆 ПОСЛЕДНИ ПЕЧАЛБИ</span></div>
+          <div class="win-list">
+            <div class="win-item"><span>Player123</span><span class="win-amt">456.20 лв.</span></div>
+            <div class="win-item"><span>Lucky777</span><span class="win-amt">732.00 лв.</span></div>
+            <div class="win-item"><span>WinMaster</span><span class="win-amt">398.50 лв.</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="footer">
+      <div class="trust">
+        <span>⚡ Мигновени депозити и тегления</span>
+        <span>🛡 100% сигурност</span>
+        <span>🎧 24/7 поддръжка</span>
+        <span>★ VIP програма</span>
+      </div>
+      <div>SKAYBET CASINO</div>
+    </footer>
   </div>
+
+  <script>
+    (async () => {
+      try {
+        const res = await fetch("/api/wallet/player-demo-1", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const bal = data?.balance ?? data?.wallet?.balance;
+        if (typeof bal === "number" && Number.isFinite(bal)) {
+          document.getElementById("balanceVal").textContent = bal.toFixed(2);
+        }
+      } catch {}
+    })();
+  </script>
 </body>
 </html>
