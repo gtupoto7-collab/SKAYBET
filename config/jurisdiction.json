@@ -1,0 +1,15 @@
+{
+  "project": "SKAYBET CASINO",
+  "jurisdiction": {
+    "name": "Anjouan",
+    "country": "Union of the Comoros",
+    "status": "PLANNED / DEMO",
+    "realLicense": false
+  },
+  "targetMarket": "International",
+  "homeMarket": "NOT SPECIFIED",
+  "bulgariaOperations": false,
+  "realMoneyGaming": false,
+  "demoMode": true,
+  "notice": "This configuration does not constitute a gambling licence or regulatory authorization."
+}
