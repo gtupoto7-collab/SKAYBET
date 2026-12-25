@@ -1,9 +1,15 @@
-const paymentHealth = require("./paymentHealth");
-const { registerPaymentRoutes } = require("./index");
+const { handlePaymentHealth } = require("./paymentHealth");
 
-function registerAllPaymentRoutes(app) {
-  app.use("/api/payments", paymentHealth);
-  registerPaymentRoutes(app);
+function registerAllPaymentRoutes(appOrServer) {
+  if (appOrServer && typeof appOrServer.use === "function") {
+    appOrServer.use("/api/payments/health", (_req, res) => {
+      const { getPaymentHealthPayload } = require("./paymentHealth");
+      res.status(200).json(getPaymentHealthPayload());
+    });
+  }
 }
 
-module.exports = { registerAllPaymentRoutes };
+module.exports = {
+  registerAllPaymentRoutes,
+  handlePaymentHealth
+};
