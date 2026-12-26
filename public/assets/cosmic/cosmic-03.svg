@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><defs><radialGradient id="g"><stop stop-color="#12f7ff"/><stop offset=".35" stop-color="#183dff"/><stop offset="1" stop-color="#02030d"/></radialGradient></defs><rect width="1200" height="700" fill="url(#g)"/><g fill="none" stroke="#00ffff" opacity=".65"><circle cx="600" cy="350" r="90" stroke-width="3"/><circle cx="600" cy="350" r="150" stroke-width="2"/><circle cx="600" cy="350" r="230" stroke-width="2"/><circle cx="600" cy="350" r="330" stroke-width="1"/></g><circle cx="600" cy="350" r="55" fill="#fff" opacity=".9"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
+<defs>
+<radialGradient id="g">
+<stop stop-color="#12f7ff"/>
+<stop offset=".35" stop-color="#183dff"/>
+<stop offset="1" stop-color="#02030d"/>
+</radialGradient>
+</defs>
+<rect width="1200" height="700" fill="url(#g)"/>
+<g fill="none" stroke="#00ffff" opacity=".65">
+<circle cx="600" cy="350" r="90" stroke-width="3"/>
+<circle cx="600" cy="350" r="150" stroke-width="2"/>
+<circle cx="600" cy="350" r="230" stroke-width="2"/>
+<circle cx="600" cy="350" r="330" stroke-width="1"/>
+</g>
+<circle cx="600" cy="350" r="55" fill="#fff" opacity=".9"/>
+</svg>
