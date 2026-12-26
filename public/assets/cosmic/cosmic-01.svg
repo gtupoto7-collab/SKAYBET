@@ -1,6 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
-<defs><radialGradient id="g"><stop stop-color="#fff"/><stop offset=".2" stop-color="#00f6ff"/><stop offset=".65" stop-color="#2b0066"/><stop offset="1" stop-color="#040012"/></radialGradient></defs>
-<rect width="1200" height="700" fill="url(#g)"/>
-<circle cx="600" cy="350" r="210" fill="none" stroke="#ff007f" stroke-width="6" opacity=".6"/>
-<circle cx="600" cy="350" r="72" fill="#fff" opacity=".85"/>
+<defs>
+<radialGradient id="bg">
+<stop stop-color="#ff36d1"/>
+<stop offset=".45" stop-color="#4b19ff"/>
+<stop offset="1" stop-color="#02000b"/>
+</radialGradient>
+<filter id="glow">
+<feGaussianBlur stdDeviation="25"/>
+</filter>
+</defs>
+<rect width="1200" height="700" fill="url(#bg)"/>
+<circle cx="250" cy="180" r="180" fill="#ff00aa" opacity=".3" filter="url(#glow)"/>
+<circle cx="950" cy="520" r="220" fill="#00eaff" opacity=".3" filter="url(#glow)"/>
+<ellipse cx="600" cy="350" rx="440" ry="120" fill="none" stroke="#00f6ff" stroke-width="8" opacity=".8"/>
+<ellipse cx="600" cy="350" rx="300" ry="75" fill="none" stroke="#ff29c8" stroke-width="5"/>
+<circle cx="600" cy="350" r="110" fill="#651cff" opacity=".5" filter="url(#glow)"/>
+<circle cx="600" cy="350" r="52" fill="#fff"/>
+<g fill="#fff">
+<circle cx="90" cy="100" r="2"/>
+<circle cx="350" cy="600" r="3"/>
+<circle cx="780" cy="100" r="2"/>
+<circle cx="1080" cy="180" r="3"/>
+<circle cx="1030" cy="620" r="2"/>
+</g>
 </svg>
