@@ -1,0 +1,2 @@
+.cosmic-glow{animation:cosmicGlow 3.5s ease-in-out infinite}
+@keyframes cosmicGlow{0%,100%{filter:drop-shadow(0 0 8px #00eaff)}50%{filter:drop-shadow(0 0 34px #ff29c8)}}

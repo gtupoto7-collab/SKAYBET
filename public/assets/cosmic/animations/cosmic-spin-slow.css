@@ -1,0 +1,2 @@
+.cosmic-spin-slow{animation:cosmicSpinSlow 60s linear infinite}
+@keyframes cosmicSpinSlow{to{transform:rotate(360deg)}}

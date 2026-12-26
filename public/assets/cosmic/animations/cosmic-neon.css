@@ -1,0 +1,2 @@
+.cosmic-neon{animation:cosmicNeon 2.8s ease-in-out infinite}
+@keyframes cosmicNeon{0%,100%{opacity:.65;filter:brightness(.9)}50%{opacity:1;filter:brightness(1.35) saturate(1.4)}}

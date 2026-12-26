@@ -1,0 +1,2 @@
+.cosmic-orbit{transform-origin:50% 50%;animation:cosmicOrbit 12s ease-in-out infinite}
+@keyframes cosmicOrbit{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.03)}}

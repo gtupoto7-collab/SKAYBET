@@ -1,0 +1,2 @@
+.cosmic-rotate{transform-origin:50% 50%;animation:cosmicRotate 24s linear infinite}
+@keyframes cosmicRotate{to{transform:rotate(360deg)}}

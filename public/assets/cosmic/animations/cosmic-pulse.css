@@ -1,0 +1,2 @@
+.cosmic-pulse{animation:cosmicPulse 4s ease-in-out infinite}
+@keyframes cosmicPulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}

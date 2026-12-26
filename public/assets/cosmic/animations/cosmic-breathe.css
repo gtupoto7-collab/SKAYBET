@@ -1,0 +1,2 @@
+.cosmic-breathe{animation:cosmicBreathe 5s ease-in-out infinite}
+@keyframes cosmicBreathe{0%,100%{transform:scale(.98);opacity:.7}50%{transform:scale(1.04);opacity:1}}
