@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><rect width="1200" height="700" fill="#03000d"/><circle cx="600" cy="350" r="220" fill="#581cff"/><circle cx="600" cy="350" r="80" fill="#00eaff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
+<defs><radialGradient id="g"><stop stop-color="#fff"/><stop offset=".2" stop-color="#00f6ff"/><stop offset=".65" stop-color="#2b0066"/><stop offset="1" stop-color="#040012"/></radialGradient></defs>
+<rect width="1200" height="700" fill="url(#g)"/>
+<circle cx="600" cy="350" r="210" fill="none" stroke="#ff007f" stroke-width="6" opacity=".6"/>
+<circle cx="600" cy="350" r="72" fill="#fff" opacity=".85"/>
+</svg>

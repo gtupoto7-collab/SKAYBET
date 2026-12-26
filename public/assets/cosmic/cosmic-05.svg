@@ -1,29 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
-<defs>
-<radialGradient id="space">
-<stop stop-color="#3315a8"/>
-<stop offset=".45" stop-color="#09002d"/>
-<stop offset="1" stop-color="#010008"/>
-</radialGradient>
-<linearGradient id="ring">
-<stop stop-color="#00ffff"/>
-<stop offset=".5" stop-color="#8b5cff"/>
-<stop offset="1" stop-color="#ff00aa"/>
-</linearGradient>
-</defs>
-<rect width="1200" height="700" fill="url(#space)"/>
-<g fill="none" stroke="url(#ring)">
-<ellipse cx="600" cy="350" rx="430" ry="115" stroke-width="5"/>
-<ellipse cx="600" cy="350" rx="330" ry="85" stroke-width="3"/>
-<ellipse cx="600" cy="350" rx="220" ry="55" stroke-width="2"/>
-</g>
-<circle cx="600" cy="350" r="72" fill="#ffffff"/>
-<circle cx="600" cy="350" r="105" fill="none" stroke="#00ffff" stroke-width="12" opacity=".35"/>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#02020b"/><stop offset=".5" stop-color="#2610a8"/><stop offset="1" stop-color="#ff007a"/></linearGradient></defs>
+<rect width="1200" height="700" fill="url(#g)"/>
 <g fill="#fff">
-<circle cx="90" cy="90" r="2"/>
-<circle cx="180" cy="590" r="3"/>
-<circle cx="380" cy="100" r="2"/>
-<circle cx="900" cy="160" r="2"/>
-<circle cx="1100" cy="580" r="3"/>
+<circle cx="90" cy="100" r="3"/><circle cx="220" cy="530" r="2"/><circle cx="420" cy="150" r="3"/><circle cx="760" cy="90" r="2"/><circle cx="1000" cy="480" r="3"/><circle cx="1100" cy="170" r="2"/>
 </g>
+<polygon points="600,120 670,300 870,350 670,400 600,580 530,400 330,350 530,300" fill="#00eaff" opacity=".55"/>
 </svg>

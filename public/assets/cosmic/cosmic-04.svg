@@ -1,26 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
-<defs>
-<linearGradient id="bg" x2="0" y2="1">
-<stop stop-color="#02000c"/>
-<stop offset=".5" stop-color="#16004a"/>
-<stop offset="1" stop-color="#05001a"/>
-</linearGradient>
-<filter id="glow">
-<feGaussianBlur stdDeviation="22"/>
-</filter>
-</defs>
-<rect width="1200" height="700" fill="url(#bg)"/>
-<path d="M0 520 Q300 300 600 470 T1200 350"
-fill="none" stroke="#ff00c8" stroke-width="35" opacity=".3" filter="url(#glow)"/>
-<path d="M0 520 Q300 300 600 470 T1200 350"
-fill="none" stroke="#ff4de1" stroke-width="5"/>
-<circle cx="600" cy="420" r="100" fill="#5b22ff" opacity=".45"/>
-<circle cx="600" cy="420" r="45" fill="#00eaff"/>
-<g fill="#fff">
-<circle cx="100" cy="100" r="3"/>
-<circle cx="260" cy="180" r="2"/>
-<circle cx="940" cy="120" r="3"/>
-<circle cx="1080" cy="500" r="2"/>
-<circle cx="820" cy="600" r="3"/>
-</g>
+<defs><radialGradient id="g"><stop stop-color="#ff5be7"/><stop offset=".4" stop-color="#6a19ff"/><stop offset="1" stop-color="#02000b"/></radialGradient></defs>
+<rect width="1200" height="700" fill="url(#g)"/>
+<path d="M0 500 Q300 100 600 400 T1200 250" fill="none" stroke="#00eaff" stroke-width="12" opacity=".7"/>
+<path d="M0 580 Q350 180 700 430 T1200 180" fill="none" stroke="#ff2ccf" stroke-width="5"/>
+<circle cx="600" cy="350" r="65" fill="#fff" opacity=".9"/>
 </svg>
