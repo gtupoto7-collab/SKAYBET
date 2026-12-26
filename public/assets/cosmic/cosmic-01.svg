@@ -9,12 +9,6 @@
 <rect width="1200" height="700" fill="url(#g)"/>
 <circle cx="850" cy="260" r="180" fill="#00eaff" opacity=".35"/>
 <circle cx="250" cy="500" r="220" fill="#ff007a" opacity=".3"/>
-<g fill="#fff">
-<circle cx="100" cy="100" r="3"/>
-<circle cx="330" cy="150" r="2"/>
-<circle cx="620" cy="90" r="3"/>
-<circle cx="1050" cy="120" r="2"/>
-<circle cx="940" cy="560" r="3"/>
-<circle cx="480" cy="580" r="2"/>
-</g>
+<circle cx="600" cy="350" r="120" fill="#00eaff" opacity=".25"/>
+<circle cx="600" cy="350" r="55" fill="#fff" opacity=".9"/>
 </svg>
